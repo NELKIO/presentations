@@ -9,17 +9,13 @@
 
 ## Соревнования
 
-Соревнования, которые я собирал для занятий Т-Поколения и Сборной Москвы по ИИ. Площадки: [Kaggle](https://www.kaggle.com) и [StackMoreLayers](https://stackmorelayers.ai) (SML).
+Мои соревнования.
 
 ### Метрические методы (kNN)
 
 - Где этот город? — восстановить страну города по координатам, часовому поясу и населению, accuracy · [SML](https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-6-ml-baza-gde-etot-gorod)
 - Журнал движений датчика — классификация по сигналам датчика, accuracy · [SML](https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-6-ml-baza-zhurnal-dvizhenij-datchika)
 - Яндекс: 100 сайтов — выбрать 100 опорных сайтов, чтобы kNN-поиск чаще угадывал тему запроса, своя метрика · [SML](https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-6-ml-baza-yandeks-100-sajtov)
-
-### Деревья решений и случайный лес
-
-- Дожить до стипендии — хватит ли студенту денег до стипендии, balanced accuracy · [SML](https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-7-ml-baza-dozhit-do-stipendii)
 
 ### Градиентный бустинг и feature engineering
 
