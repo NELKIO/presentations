@@ -20,6 +20,8 @@
 - Доставка за час — опоздает ли доставка больше чем на 60 минут, accuracy · [SML](https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-7-ml-baza-dostavka-za-chas)
 - Квест на время — регрессия длительности игры в квест-комнате, справочники и история игроков, своя метрика стоимости ошибки · [Kaggle](https://www.kaggle.com/competitions/moscow-ai-team-quest-na-vremya-2026)
 - Pokemon Fight — вероятность победы в дуэли покемонов, log loss · [Kaggle](https://www.kaggle.com/competitions/moscow-ai-team-pokemon-fight)
+- Билеты в кино — сколько билетов продастся на сеанс: склейка семи таблиц, разбор строк и дат, календарь и погода, MAE · [Kaggle](https://www.kaggle.com/competitions/ai-team-msk-kino)
+- Заряд самоката — расход заряда за поездку по «грязному» train: анализ остатков, поиск испорченных строк, лосс под метрику, MAE · [Kaggle](https://www.kaggle.com/competitions/ai-team-msk-scooter-charge)
 
 ### Линейные модели
 
@@ -30,6 +32,7 @@
 ### Кластеризация
 
 - Тайные клубы школьного чата — кластеризация пользователей по реакциям · [SML](https://stackmorelayers.ai/competitions/tgen-clubs)
+- Аниме-сезон — восстановить жанры аниме по статистике зрителей и эмбеддингам постеров, число кластеров неизвестно, ARI · [Kaggle](https://www.kaggle.com/competitions/ai-team-msk-anime-season)
 
 ### Компьютерное зрение
 
