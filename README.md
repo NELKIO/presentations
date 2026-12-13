@@ -1,5 +1,6 @@
 # Презентации
 
+- Срез 13.12.2026 — общий рейтинг: https://nelkio.github.io/presentations/srez-2026-12-13/
 - Линейные модели: https://nelkio.github.io/presentations/linear-models/ · [PDF](https://nelkio.github.io/presentations/linear-models/linear-models.pdf)
 
 ## Финалы олимпиады DANO

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Срез 13.12 — общий рейтинг</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--yellow:#ffdc42;--dim:#a6b6d0;--line:#243248;--bg:#090f1c}
+body{margin:0;background:var(--bg);color:#f5f8ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer;padding:0}
+button:hover{color:white;background:#ffffff0d}
+:focus-visible{outline:2px solid #82dcff;outline-offset:2px}
+svg{width:19px;height:19px;vertical-align:middle;flex:none}
+.wrap{width:min(94%,1560px);margin:auto}
+header,.brand,.status,.toolbar,.tabs,.search,.sources,.source,.person,.count,.time,th button{display:flex;align-items:center}
+header,.toolbar{justify-content:space-between}
+header{height:68px}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.7px;gap:10px}
+.brand svg{width:32px;height:36px}
+.status{gap:18px}
+.time{gap:8px;font-size:17px;font-weight:600}
+.time svg,.count,.search svg{color:var(--dim)}
+#demo{font-size:13px;border:1px solid #ffc85249;border-radius:20px;background:#ffca3914;color:#ffda70;padding:5px 11px}
+#full,#project,.search,.tabs{background:#121d30;border:1px solid #2a3952;border-radius:12px}
+#full,#project{width:40px;height:40px}
+#full:hover,#project:hover,.source:hover{background:#223451}
+.hero{position:relative;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1{text-align:center;font-size:clamp(32px,3.2vw,56px);letter-spacing:-.045em;margin:10px 0 0;line-height:1.13;text-shadow:0 3px 20px #061228}
+h1 span{color:var(--yellow)}
+#podium{display:flex;justify-content:center;align-items:end;gap:16px;padding:90px 0 24px;min-height:250px}
+.gold{--metal:#ffdc57;--rgb:255,196,45}
+.silver{--metal:#d7e7ff;--rgb:169,201,255}
+.bronze{--metal:#ffae7a;--rgb:255,138,76}
+.card{text-align:center;width:clamp(240px,21vw,338px);position:relative;padding:42px 10px 19px;border-radius:20px;background:linear-gradient(165deg,rgba(var(--rgb),.19),rgba(var(--rgb),.025) 85%),#0e192bf5;border:1px solid rgba(var(--rgb),.48);box-shadow:inset 0 1px 14px rgba(var(--rgb),.08),0 10px 30px #04091977}
+.card:first-child{width:clamp(270px,23vw,370px);padding:51px 10px 28px;border-color:var(--metal);box-shadow:0 0 40px rgba(var(--rgb),.17),inset 0 0 32px rgba(var(--rgb),.08)}
+.card:nth-child(2){order:-1}
+.card strong{display:block;font-size:clamp(20px,1.65vw,28px);overflow-wrap:anywhere;letter-spacing:-.03em}
+.score{color:var(--metal);font-weight:750;font-size:clamp(32px,2.7vw,46px);margin-top:5px;letter-spacing:-.04em}
+.score small{font-weight:500;font-size:.45em;color:#bac4d5;letter-spacing:0}
+.medal{position:absolute;width:112px;height:94px;top:-50px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 5px 7px #0006)}
+.card:first-child .medal{width:140px;height:116px;top:-65px}
+.sources{justify-content:center;gap:10px;padding-bottom:24px}
+.source{gap:8px;padding:9px 14px;background:#111c2ef0;border:1px solid #2b3a54;border-radius:30px;font-size:14px;font-weight:600}
+.source small{color:#b4c3db;font-size:13px;font-weight:400}
+.light{width:8px;height:8px;border-radius:50%;background:#48e5a5;box-shadow:0 0 9px #35ef9890}
+.bad{background:#ff6574;box-shadow:0 0 9px #ff445590}
+.toolbar{gap:18px;margin:6px 0 16px}
+.tabs{padding:4px;gap:3px}
+.tabs button{padding:9px 23px;font-weight:600;color:#bfcee5;border-radius:9px}
+.tabs [aria-pressed=true]{background:var(--yellow);color:#151712}
+.count{gap:7px;margin-right:auto;font-size:15px}
+.search{width:310px;gap:10px;padding:0 14px;height:46px}
+input{width:100%;min-width:0;outline:none!important}
+.search:focus-within{border-color:#8fbaff}
+input::placeholder{color:#99abc5}
+main{padding-bottom:40px}
+.board{border:1px solid var(--line);border-radius:18px;background:#0f1829}
+table{width:100%;border-spacing:0;table-layout:fixed}
+th{background:#172338;color:#bac9e0;font-size:14px}
+th:first-child{border-radius:17px 0 0}
+th:last-child{border-radius:0 17px 0 0}
+th button{width:100%;justify-content:center;gap:6px;font-weight:600}
+th[aria-sort] button{color:var(--yellow)}
+th svg{color:var(--bar);width:17px}
+th:first-child{width:8%}
+th:nth-child(2){width:24%}
+th:nth-child(2) button{justify-content:start}
+th:last-child{width:9%}
+td,th{padding:0;text-align:center}
+td{height:74px;border-top:1px solid #202d42;font-weight:600;font-size:18px}
+td:nth-child(2){text-align:left;padding-right:10px;overflow-wrap:anywhere}
+.person{flex-wrap:wrap;gap:5px 10px}
+.alias{font-size:13px;font-weight:400;color:var(--dim);margin-top:4px}
+.badge{font-size:12px;font-weight:500;padding:3px 7px;border-radius:6px;background:#283348;color:#cfdaeb}
+.base{background:#203654;color:#98c9ff}
+.pro{background:#35295a;color:#cbb4ff}
+.rank{display:inline-grid;place-items:center;min-width:34px;height:34px;color:var(--metal,#bfcee3);border-radius:50%;background:rgba(var(--rgb),.12);border:1px solid rgba(var(--rgb),.36)}
+.bar{display:block;height:5px;width:70%;margin:7px auto 0;background:#29364b;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bar);border-radius:inherit}
+.total{font-size:23px;color:var(--yellow);font-weight:750;letter-spacing:-.03em;--bar:var(--yellow)}
+.solved small{font-size:15px;color:var(--dim);font-weight:400}
+.none{color:#8193ae}
+tbody tr:hover{background:#19263c}
+td[data-tip]{cursor:help}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#243550;color:white;border:1px solid #536987;border-radius:10px;padding:11px 15px;font-size:14px;white-space:pre-line;line-height:1.55;max-width:min(340px,95vw);overflow-wrap:anywhere;box-shadow:0 5px 25px #0005}
+#empty{text-align:center;color:#bbcce5;padding:30px}
+.changed{animation:flash 6s ease-out}
+.tabs button,.source,#full,#project{transition:background .2s,color .2s}
+.card{animation:rise .45s ease-out both}
+.card:first-child{animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}}
+.move{position:absolute;font-size:16px;margin:7px 0 0 3px;color:#58edaf}
+.down{color:#ff8190}
+@keyframes flash{from{background:#ffdc423b}to{background:transparent}}
+@media(min-width:1650px){td{height:84px;font-size:21px}th,.source,.tabs button{font-size:17px}.total{font-size:27px}.alias,.badge,.source small{font-size:15px}#podium{padding-top:104px}}
+@media(max-width:1100px){.wrap{width:96%}th svg{display:none}th{font-size:13px}td{font-size:16px}.source{padding:9px;font-size:13px;gap:5px}.source small{font-size:12px}.total{font-size:20px}.search{width:255px}.tabs button{padding:9px 15px}.toolbar{gap:10px}}
+@media(max-width:900px){
+.wrap{width:94%}
+.sources{display:grid;grid-template-columns:repeat(2,1fr);max-width:570px;margin:auto;gap:6px}
+.source{justify-content:center}
+.card,.card:first-child{width:32%;padding-inline:4px}
+#podium{gap:2%;align-items:stretch}
+.card:not(:first-child){margin-top:21px}
+.toolbar{flex-wrap:wrap}
+.board,table,tbody{display:block;background:none;border:0}
+thead,thead tr{display:flex;width:100%}
+thead tr{overflow:auto;gap:6px;padding-bottom:10px}
+th,th:first-child,th:last-child,th:nth-child(2){width:auto;border-radius:9px;flex:none}
+th button{height:34px;padding:0 11px}
+tbody tr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:#101b2d;margin-bottom:10px;padding:14px 6px;border:1px solid var(--line);border-radius:15px;position:relative}
+td{border:0;height:auto}
+td:first-child{position:absolute;left:10px;top:15px}
+td:nth-child(2){grid-column:1/10;min-width:0;padding:2px 6px 0 54px;min-height:54px}
+.total{grid-column:10/13;grid-row:1}
+.solved{position:absolute;right:13%;transform:translateX(50%);top:50px;font-size:12px;color:#bbcae0}
+.solved small{font-size:12px}
+.solved:before{content:"✓ "}
+td[data-label]{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+td[data-label]:before{content:attr(data-label);display:block;font-size:12px;color:var(--dim);font-weight:500;margin-bottom:5px}
+}
+@media(max-width:680px){
+header{height:56px}.brand{font-size:15px;gap:5px}.brand svg{width:23px}.status{gap:7px}.time{font-size:12px}.time svg{display:none}#demo{font-size:10px;padding:4px 6px}#full,#project{height:31px;width:31px;border-radius:8px}
+h1{font-size:clamp(20px,5.7vw,32px);margin-top:14px}
+#podium{padding:65px 0 15px;min-height:0}
+.card,.card:first-child{padding:29px 3px 12px;border-radius:13px;display:flex;flex-direction:column;justify-content:space-between}
+.card:first-child{padding-top:36px}
+.medal{width:79px;height:66px;top:-37px}.card:first-child .medal{width:96px;height:80px;top:-45px}
+.card strong{font-size:clamp(14px,3.6vw,19px);margin:auto 0}.score{font-size:clamp(21px,5.6vw,29px)}
+.source{font-size:12px;padding:8px 3px}.source small{font-size:10px}.light{width:6px;height:6px}
+.sources{padding-bottom:12px}.tabs button{font-size:14px;padding:8px 12px}.count{margin:0;font-size:13px}.count svg{width:16px}.search{width:100%;height:41px}.toolbar{margin-bottom:10px}
+}
+@media(max-width:410px){.count{font-size:12px;gap:3px}.tabs button{padding:8px}.brand{font-size:13px}.status{gap:4px}.source{font-size:11px;gap:3px}.source small{font-size:9px}.total{font-size:18px}.count svg{display:none}}
+#progress{height:2px;background:linear-gradient(90deg,#7ccfff var(--remaining,0%),#bedfff22 0);transition:background .3s}
+#offline{margin:0 auto 12px;text-align:center;padding:9px;border-radius:10px;color:#ffdc91;background:#382b1d;font-size:14px}
+#project[aria-pressed=true]{color:var(--yellow);border-color:currentColor}
+footer{color:var(--dim);text-align:center;line-height:1.6;font-size:14px;padding-top:20px}
+footer b{color:#eef5ff}
+.sources{flex-wrap:wrap}
+.source.error{color:#ffb1b8;border-color:#913e50;background:#351c2a}
+.source.stale{color:#ffda90;border-color:#805933;background:#2c241e}
+.stale .light{background:#ffbf59;box-shadow:0 0 8px #ffbd5466}
+.warning{color:#ff929d}
+.nick{color:#b5c5de}
+.colloq{color:#a1dbed;background:#163345;cursor:help;white-space:nowrap}
+.card,.person>span,.source{min-width:0}
+.card strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .colloq{display:inline-block;margin-top:4px}
+#podium:empty{min-height:0;padding:24px}
+#podium.refreshed .card{animation:none}
+th button{line-height:1.2}
+th button span:empty{display:none}
+@media(min-width:901px){
+thead{position:sticky;top:0;z-index:2}
+th button{height:auto;min-height:56px;padding:6px 3px;gap:4px;overflow-wrap:anywhere;flex-wrap:wrap;align-content:center}
+td:nth-child(2){padding-block:10px}
+.projector td{height:92px;font-size:clamp(20px,1.65vw,32px)}
+.projector .total{font-size:clamp(24px,2vw,38px)}
+.projector .badge,.projector .alias,.projector th,.projector .source{font-size:clamp(15px,1.1vw,21px)}
+.projector .wrap{width:97%;max-width:2100px}
+}
+@media(max-width:900px){
+td[data-label]{grid-column:span 3}
+.six td[data-label]{grid-column:span 4}
+td[data-label]:before{overflow-wrap:anywhere;min-height:2.4em;display:flex;align-items:center;justify-content:center;line-height:1.2}
+}
+@media(max-width:680px){
+header{flex-wrap:wrap;height:auto;min-height:56px;padding:6px 0;gap:4px}
+.status{margin-left:auto}
+#demo{font-size:0}
+#demo:after{content:"демо";font-size:10px}
+.card .colloq{font-size:10px;align-self:center}
+.score small{display:block;font-size:11px}
+.source{flex-wrap:wrap;row-gap:2px}
+.source small{width:100%;font-size:11px}
+}
+@media(max-width:380px){.time{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sources{display:none!important}.podium{margin-bottom:28px}
+</style>
+<body>
+<div class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#ffdc35" d="M1 2H35V20Q35 30 18 39Q1 30 1 20Z"/><path fill="#111622" d="M7 9H29V16L26 14H21V28H15V14H10L7 16Z"/></svg>Т-поколение ИИ</div>
+<div class="status">
+<span id="demo" hidden>демо-данные</span>
+<div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><time></time></div>
+<button id="project" aria-pressed="false" aria-label="Режим проектора" title="Режим проектора с автопрокруткой"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h20M4 4v12h16V4M12 16v5m-5 0 5-4 5 4"/></svg></button>
+<button id="full" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg></button>
+</div></header>
+<div id="progress" role="progressbar" aria-label="До следующего обновления, секунд" aria-valuemax="30"></div>
+<h1>Срез <span>13.12</span> — общий рейтинг</h1>
+<section id="podium" aria-label="Призёры"></section>
+<div class="sources" aria-label="Статус источников"></div>
+</div></div>
+<main class="wrap">
+<div id="offline" role="status" hidden></div>
+<div class="toolbar">
+<div class="tabs" role="group" aria-label="Группа"></div>
+<div class="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4q6 4 0 8M18 15q4 1 4 6"/></svg><span aria-live="polite"></span></div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Поиск по имени или нику" aria-label="Поиск по имени или нику"></label>
+</div>
+<div class="board"><table aria-label="Рейтинг"><thead><tr></tr></thead><tbody></tbody></table><div id="empty">Загрузка…</div></div>
+<footer>За каждую задачу — от <b>0</b> до <b>100</b> баллов по правилам её платформы (по публичной части теста), <b>—</b> — нет посылки. «Радио»: итог из 120 приведён к 100. «Ник Colloq» — участник, которого не нашли в анкете по телеграму.</footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+function el(tag,cls='',str=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=str;return e
+}
+function landscape(){
+ const c=$('canvas'),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2);
+ c.width=w*d;c.height=h*d;g.scale(d,d);
+ let seed=217;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ function gradient(...colors){
+ const grad=g.createLinearGradient(0,0,0,h);
+ colors.forEach(([p,color])=>grad.addColorStop(p,color));return grad
+ }
+ function shape(color,...pts){
+ g.beginPath();for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.fillStyle=color;g.fill()
+ }
+ g.fillStyle=gradient([0,'#080f20'],[.32,'#122951'],[.64,'#41689b'],[1,'#0a1427']);g.fillRect(0,0,w,h);
+ for(let i=0;i<w*.28;i++){
+ const x=rand()*w,y=rand()*h*.73,r=rand()**3*1.6+.35;
+ g.fillStyle='rgba(220,240,255,'+(.25+rand()*.65)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ if(i%18===0)shape('#d8efff',x-4,y,x-.8,y-.8,x,y-6,x+.8,y-.8,x+4,y,x+.8,y+.8,x,y+6,x-.8,y+.8)
+ }
+ // Снежные склоны
+ for(let layer=0;layer<2;layer++){
+ let x=-110;
+ while(x<w+120){
+ const y=h*(.31+layer*.14+rand()*.17),a=90+rand()*140,b=120+rand()*150;
+ const dark=layer?'#122443':'#203962',light=layer?'#254676':'#416397';
+ shape(dark,x-a,y+160,x,y,x+b,y+165,x+b,h,x-a,h);
+ shape(light,x-a,y+160,x,y,x-13,y+54,x+8,y+46,x-40,y+120,x-32,h,x-a,h);
+ for(let k=0;k<18;k++){
+ const t=rand()*.68;
+ shape(layer?'#386098':'#7392bc',x-t*a,y+t*160,x-t*a+18,y+t*160-160*18/a,x-t*a+rand()*30,y+t*160+rand()*28)
+ }
+ shape('#ffffff33',x,y,x+b*.45,y+74,x+27,y+30,x+34,y+53);
+ x+=100+rand()*125
+ }}
+ for(let j=0;j<3;j++){
+ for(let x=-15;x<w+25;x+=4+rand()*(7+j*6)){
+ const edge=Math.abs(x/w-.5)*2,base=h*(.77+j*.105-edge*.12);
+ const size=(24+rand()*65)*(1+edge**7*j*1.15),color=['#13294a','#0d1d37','#091323'][j];
+ g.fillStyle=color;g.fillRect(x-9,base-5,24,h);
+ for(let i=0;i<10;i++){
+ const y=base-size+i*size*.084,r=size*(.035+i*.017);
+ shape(color,x,y,x-r,y+size*.23,x-r*.35,y+size*.205,x,y+size*.255,x+r*.85,y+size*.23)
+ }
+ }}
+ g.fillStyle=gradient([0,'#090f1c00'],[.54,'#090f1c10'],[.94,'#090f1c'],[1,'#090f1c']);g.fillRect(0,0,w,h)
+}
+new ResizeObserver(landscape).observe($('.hero'));
+const metals=['gold','silver','bronze'];
+function medal(rank,id){
+ const [p,q,r]=[['#fff8ae','#ffbf16','#ad5300'],['#ffffff','#c2d5ee','#56739b'],['#ffe1bc','#ff9655','#9a411f']][rank-1];
+ const t=el('template');
+ // Все параметры SVG — внутренние числа и цвета.
+ t.innerHTML=`<svg class="medal" viewBox="0 0 120 100" aria-label="${rank} место">
+ <defs><linearGradient id="rim${id}" x2=".6" y2="1"><stop stop-color="${p}"/><stop offset=".35" stop-color="${q}"/><stop offset=".55" stop-color="${p}"/><stop offset=".88" stop-color="${q}"/><stop offset="1" stop-color="${r}"/></linearGradient>
+ <linearGradient id="face${id}" x2=".25" y2="1"><stop stop-color="${p}"/><stop offset="1" stop-color="${q}"/></linearGradient></defs>
+ <g fill="url(#rim${id})">${[1,-1].map(s=>`<g transform="translate(60 48) scale(${s} 1)">
+ <path d="M8 36Q48 25 43 -13Q49 27 8 38"/>${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*15-13} 5 -4)" d="M43 0Q39 -11 46 -18Q49 -7 43 0M43 1Q46 -9 55 -10Q52 -3 43 1"/>`).join('')}</g>`).join('')}
+ <circle cx="60" cy="48" r="34" stroke="${r}" stroke-width="2"/></g>
+ <circle cx="60" cy="47" r="27" stroke="${r}" stroke-width="1.5" fill="url(#face${id})"/>
+ <text x="60" y="61" fill="${r}" font-family="Arial" font-size="41" font-weight="900" text-anchor="middle">${rank}</text>
+ <path fill="${p}" d="M18 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM99 3l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/></svg>`;
+ return t.content
+}
+let data,rows=[],tasks=[],maximum,sort='total',dir=-1,group;
+const params=new URLSearchParams(location.search);
+let saved;
+try{saved=localStorage.getItem('group')}catch{}
+function setGroup(value,refresh=false){
+ const selected=data.groups.find(g=>g.key===value)??data.groups.find(g=>g.key==='база')??data.groups[0];
+ refresh=refresh&&group===selected.key;
+ group=selected.key;
+ tasks=selected.tasks.map(key=>data.tasks.find(t=>t.key===key));
+ maximum=100*tasks.length;
+ const tabs=$('.tabs');
+ if(tabs.children.length!==data.groups.length||data.groups.some((g,i)=>tabs.children[i].dataset.group!==g.key||tabs.children[i].textContent!==g.label)){
+  tabs.replaceChildren(...data.groups.map(g=>{
+   const b=el('button','',g.label);
+   b.onclick=()=>{if(group!==g.key)setGroup(g.key)};
+   b.dataset.group=g.key;
+   return b
+  }));
+ }
+ for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.group===group);
+ if(!refresh){
+  const url=new URL(location.href);url.searchParams.set('group',group);
+  try{history.replaceState(null,'',url)}catch{}
+  try{localStorage.setItem('group',group)}catch{}
+ }
+ hideTip();columns();sources();render(refresh)
+}
+const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const number=n=>fmt.format(n);
+const time=date=>date&&Number.isFinite(+new Date(date))?new Date(date).toLocaleTimeString('ru-RU'):'нет данных';
+const full=$('#full');
+full.onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{showTip(full,'Браузер не поддерживает полноэкранный режим');setTimeout(hideTip,3500)}
+};
+document.onfullscreenchange=()=>{full.title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';full.setAttribute('aria-label',full.title)};
+const tip=$('#tip');
+function hideTip(){tip.hidden=true}
+function showTip(target,msg){
+ tip.textContent=msg;tip.hidden=false;
+ const box=target.getBoundingClientRect();
+ tip.style.left=Math.max(5,Math.min(innerWidth-tip.offsetWidth-5,box.left+(box.width-tip.offsetWidth)/2))+'px';
+ tip.style.top=(box.top>tip.offsetHeight+10?box.top-tip.offsetHeight-7:box.bottom+7)+'px'
+}
+for(const type of ['pointerover','focusin','click'])document.addEventListener(type,e=>{
+ const target=e.target.closest('[data-tip]');
+ if(target)showTip(target,target.dataset.tip);else hideTip()
+});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse')hideTip()});
+document.addEventListener('focusout',hideTip);
+addEventListener('scroll',hideTip,true);
+addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+function hint(e,msg){e.dataset.tip=msg;e.setAttribute('aria-description',msg);e.tabIndex=0}
+const colors=['#46dfc6','#b298ff','#ff9c55','#54b1ff','#fc89bc','#ffd679'];
+const styleIndex=t=>['radio','diagnosis','mandarins','zalilo','thermometers','blur'].indexOf(t.key);
+const icons=[
+'M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M12 12v.1M12 12v9',
+'M3 12h5l3-9 4 18 2-9h5',
+'M12 7C-2 3 1 22 12 21C23 22 26 3 12 7ZM12 7Q11 1 18 2Q18 7 12 7Z',
+'M12 2C10 6 5 10 5 14a7 7 0 1 0 14 0C19 10 14 6 12 2ZM9 14q0 3 3 3',
+'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 9v9',
+'M3 5h18v14H3zM4 17l6-6 4 4 3-3 4 4M16 9h.1'];
+function columns(){
+ const head=$('thead tr');head.replaceChildren();
+ const cols=[['rank','Место'],['name','Участник'],...tasks.map(t=>['task:'+t.key,t.short]),['total','Сумма'],['solved','Решено']];
+ if(!cols.some(([key])=>key===sort)){sort='total';dir=-1}
+ cols.forEach(([key,label],i)=>{
+ const th=el('th'),b=el('button');
+ const task=tasks[i-2],icon=task&&styleIndex(task);
+ if(task&&icons[icon]){
+ b.style.setProperty('--bar',colors[icon]);
+ b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[icon]}"/></svg>`
+ }
+ b.append(el('span','label',label));
+ if(task&&!task.ok){
+  b.append(el('span','warning','⚠'));
+  hint(b,task.error||'Источник недоступен')
+ }
+ b.append(el('span','direction'));
+ b.onclick=()=>{dir=sort===key?-dir:['name','rank'].includes(key)?1:-1;sort=key;table()};
+ th.dataset.key=key;th.append(b);head.append(th)
+ })
+}
+function visibleAliases(aliases){
+ return (aliases??[]).map(a=>a.trim()).filter(a=>a&&!/-[^-]+-(com|ru|net|org)$/i.test(a)&&!a.replace(/^@/,'').includes('@'))
+}
+function participant(r,tag){
+ const name=el(tag,r.nick?'nick':'',r.name);
+ if(!r.nick)return [name];
+ const badge=el('span','badge colloq','ник Colloq');
+ hint(badge,'псевдоним с платформы Colloq, с реальным именем не склеивается');
+ return [name,badge]
+}
+const scoreOf=(r,key)=>Number.isFinite(r.tasks[key]?.points)?r.tasks[key].points:null;
+function render(refresh){
+ const prev=refresh?rows:[], changedUntil=Date.now()+6000;
+ const pools=new Map();
+ for(const r of prev){
+ if(!pools.has(r.identity))pools.set(r.identity,[]);
+ pools.get(r.identity).push(r)
+ }
+ rows=data.rows.filter(r=>group==='все'||r.group===group).map(r=>({
+  name:r.name,group:r.group,nick:r.nick,aliases:visibleAliases(r.aliases),tasks:r.tasks??{},
+  total:r.totals?.[group]??0,solved:r.solved?.[group]??0
+ })).sort((a,b)=>b.total-a.total);
+ let rank=0;
+ rows.forEach((r,i)=>{
+ if(!i||r.total!==rows[i-1].total)rank=i+1;
+ r.rank=rank;r.identity=JSON.stringify([r.group,r.name,r.nick,[...r.aliases].sort()]);
+ r.changed=0;
+ const pool=pools.get(r.identity);
+ if(!pool?.length)return;
+ const match=old=>tasks.reduce((n,t)=>n+Number(old.tasks[t.key]?.points===r.tasks[t.key]?.points),0);
+ const old=pool.reduce((a,b)=>match(a)>=match(b)?a:b);
+ pool.splice(pool.indexOf(old),1);
+ if(old.rank!==rank||old.total!==r.total||old.solved!==r.solved||match(old)!==tasks.length){
+ r.changed=changedUntil;
+ r.delta=old.rank-rank||r.total-old.total
+ }
+ });
+ const podium=$('#podium');podium.classList.toggle('refreshed',refresh);podium.replaceChildren();
+ rows.slice(0,3).forEach((r,i)=>{
+ const card=el('div','card '+metals[r.rank-1]),score=el('div','score',number(r.total));
+ score.append(el('small','',' / '+maximum));
+ card.append(medal(r.rank,i),...participant(r,'strong'),score);podium.append(card)
+ });
+ table()
+}
+function points(value,max,color,cls=''){
+ const td=el('td',cls,value==null?'—':number(value));
+ if(value==null){td.classList.add('none');return td}
+ const bar=el('span','bar'),fill=el('i');
+ fill.style.width=Math.max(0,Math.min(100,value/max*100))+'%';
+ if(color)bar.style.setProperty('--bar',color);
+ bar.append(fill);td.append(bar);return td
+}
+const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/^@/,'');
+const plural=new Intl.PluralRules('ru');
+let clearMoves;
+function table(){
+ clearTimeout(clearMoves);
+ if(!data)return;
+ for(const th of document.querySelectorAll('th')){
+ const active=th.dataset.key===sort;
+ if(active)th.setAttribute('aria-sort',dir===1?'ascending':'descending');else th.removeAttribute('aria-sort');
+ th.querySelector('.direction').textContent=active?(dir===1?'↑':'↓'):''
+ }
+ const q=normalize($('input').value.trim());
+ const list=rows.filter(r=>[r.name,...r.aliases].some(s=>normalize(s).includes(q)));
+ const value=r=>sort.startsWith('task:')?scoreOf(r,sort.slice(5)):r[sort];
+ list.sort((a,b)=>{
+ const x=value(a),y=value(b);
+ if(x==null||y==null)return Number(x==null)-Number(y==null);
+ return dir*(sort==='name'?x.localeCompare(y,'ru'):x-y)
+ });
+ $('.count span').textContent=list.length+' '+({one:'участник',few:'участника',many:'участников'}[plural.select(list.length)]);
+ $('#empty').hidden=!!list.length;$('#empty').textContent=q&&rows.length?'Ничего не найдено. Попробуйте другое имя или ник.':'Пока никто не сдал.';
+ const frag=document.createDocumentFragment();
+ for(const r of list){
+ const tr=el('tr'),place=el('td'),name=el('td'),person=el('div','person');
+ place.append(el('span','rank '+(metals[r.rank-1]||''),r.rank));
+ const left=r.changed-Date.now();
+ if(left>0){
+ tr.className='changed';tr.style.animationDelay=(left-6000)+'ms';
+ if(r.delta){
+ const arrow=el('span',r.delta>0?'move':'move down',r.delta>0?'↑':'↓');
+ place.append(arrow)
+ }}
+ person.append(...participant(r,'span'),el('span','badge '+(r.group==='база'?'base':r.group?'pro':''),r.group||'?'));
+ name.append(person);
+ if(r.aliases.length)name.append(el('div','alias',r.aliases.map(s=>s.startsWith('@')?s:'@'+s).join(' · ')));
+ tr.append(place,name);
+ tasks.forEach(t=>{
+ const s=r.tasks[t.key],td=points(scoreOf(r,t.key),100,colors[styleIndex(t)]??'#91dbff');
+ td.dataset.label=t.short;
+ if(s)hint(td,t.title+'\nИсходный результат: '+(s.raw??'—')+'\nПосылок: '+(s.submissions??'нет данных'));
+ tr.append(td)
+ });
+ const solved=el('td','solved',r.solved);solved.append(el('small','',' / '+tasks.length));
+ tr.append(points(r.total,maximum,null,'total'),solved);frag.append(tr)
+ }
+ $('tbody').classList.toggle('six',tasks.length===6);
+ $('tbody').replaceChildren(frag);
+ if($('.move')){
+  const until=list.find(r=>r.changed&&r.delta).changed;
+  clearMoves=setTimeout(()=>document.querySelectorAll('.move').forEach(e=>e.remove()),Math.max(0,until-Date.now()))
+ }
+}
+$('input').oninput=table;
+function sources(){
+ $('.sources').replaceChildren(...tasks.map(t=>{
+  const b=el('button','source');
+  b.append(el('span','light'),t.short,el('small','',t.platform));
+  return b
+ }));
+ sourceAges()
+}
+function sourceAges(){
+ const now=Date.now();
+ document.querySelectorAll('.source').forEach((b,i)=>{
+  const t=tasks[i],age=Math.max(0,now-Date.parse(t.updated_at));
+  const stale=t.ok&&(!Number.isFinite(age)||age>300000);
+  const updated=Number.isFinite(age)?'обновлено '+Math.floor(age/60000)+' мин назад':'время обновления неизвестно';
+  const msg=t.title+' · '+(t.ok?updated+(stale?' · данные устарели':''):t.error||'Источник недоступен');
+  if(b.dataset.tip===msg)return;
+  b.className='source'+(!t.ok?' error':stale?' stale':'');
+  b.firstChild.classList.toggle('bad',!t.ok);
+  if(!tip.hidden&&tip.textContent===b.dataset.tip)showTip(b,msg);
+  hint(b,msg)
+ })
+}
+const project=$('#project'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let frame,previous,position,direction=1,pauseUntil=0;
+function pause(){
+ pauseUntil=performance.now()+5000;
+ position=scrollY
+}
+function glide(now){
+ const end=document.documentElement.scrollHeight-innerHeight;
+ if(end>0&&now>=pauseUntil&&!document.hidden&&!$('input').matches(':focus')){
+  if(Math.abs(scrollY-position)>2)position=scrollY;
+  position+=direction*Math.min(now-previous,80)*.036;
+  if(position>=end||position<=0){
+   direction=position>=end?-1:1;
+   position=direction===1?0:end;
+   pauseUntil=now+4000
+  }
+  scrollTo(0,position)
+ }
+ previous=now;frame=requestAnimationFrame(glide)
+}
+function projection(){
+ cancelAnimationFrame(frame);
+ const active=document.body.classList.contains('projector');
+ project.setAttribute('aria-pressed',active);
+ project.title=active?'Выключить режим проектора':'Режим проектора'+(motion.matches?'':' с автопрокруткой');
+ if(active&&!motion.matches){
+  pause();direction=1;previous=performance.now();frame=requestAnimationFrame(glide)
+ }
+}
+project.onclick=()=>{document.body.classList.toggle('projector');projection()};
+motion.addEventListener('change',projection);
+for(const event of ['pointerdown','wheel','touchmove','keydown'])addEventListener(event,pause,{passive:true});
+projection();
+
+async function request(path){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+  const res=await fetch(path,{cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw Error(res.status);
+  const d=await res.json();
+  if(!Array.isArray(d.tasks)||!Array.isArray(d.rows)||!Array.isArray(d.groups)||!d.groups.length||
+     !d.tasks.every(t=>typeof t.key==='string'&&typeof t.short==='string')||
+     !d.groups.every(g=>typeof g.key==='string'&&typeof g.label==='string'&&Array.isArray(g.tasks)&&g.tasks.every(k=>d.tasks.some(t=>t.key===k)))||
+     !d.rows.every(r=>typeof r.name==='string'&&Array.isArray(r.aliases??[])&&
+       (r.aliases??[]).every(a=>typeof a==='string')&&r.totals&&r.solved&&
+       d.groups.every(g=>Number.isFinite(r.totals[g.key]??0)&&Number.isFinite(r.solved[g.key]??0))))throw Error('Неверный формат');
+  return d
+ }finally{clearTimeout(timeout)}
+}
+let busy=false,nextUpdate=0;
+function tick(){
+ $('time').textContent=time(new Date());
+ const seconds=Math.max(0,Math.ceil((nextUpdate-Date.now())/1000));
+ const progress=$('#progress');
+ progress.style.setProperty('--remaining',seconds/30*100+'%');
+ progress.setAttribute('aria-valuenow',seconds);
+ progress.title=busy?'Обновляем…':'До обновления '+seconds+' с';
+ sourceAges()
+}
+function applyData(next,demo){
+ const refresh=!!data&&$('#demo').hidden===!demo;
+ const sameGroups=refresh&&JSON.stringify(data.groups)===JSON.stringify(next.groups);
+ const sameRows=sameGroups&&JSON.stringify(data.rows)===JSON.stringify(next.rows);
+ const layout=d=>JSON.stringify(d.tasks.map(({key,short,title,platform,ok,error})=>[key,short,title,platform,ok,error]));
+ const sameLayout=sameGroups&&layout(data)===layout(next);
+ const y=scrollY,x=$('thead tr').scrollLeft;
+ data=next;$('#demo').hidden=!demo;
+ $('time').title='Рейтинг обновлён в '+time(data.updated_at);
+ if(sameLayout){
+  tasks=tasks.map(t=>data.tasks.find(n=>n.key===t.key));
+  sourceAges();
+  if(!sameRows){hideTip();render(true)}
+ }else setGroup(group??params.get('group')??saved,sameGroups);
+ $('thead tr').scrollLeft=x;
+ if(scrollY!==y)scrollTo(0,y)
+}
+async function update(){
+ if(busy)return;
+ busy=true;nextUpdate=Date.now()+30000;
+ const notice=$('#offline');
+ try{
+  let next;
+  try{next=await request('https://raw.githubusercontent.com/NELKIO/presentations/srez-data/data.json')}
+  catch{
+   notice.hidden=false;
+   notice.textContent=data&&$('#demo').hidden?
+    'Нет связи с рейтингом. Показаны последние данные. Повторим автоматически.':
+    'Рейтинг пока недоступен. Продолжаем проверять связь.';
+   if(!data||!$('#demo').hidden){
+    try{next=await request('sample.json')}
+    catch{return}
+    applyData(next,true)
+   }
+   return
+  }
+  notice.hidden=true;
+  applyData(next,false)
+ }finally{busy=false;tick()}
+}
+</script>
+<script type="application/json" id="sample">
+{"updated_at":"2026-12-13T13:10:05+03:00","groups":[{"key":"база","label":"База","tasks":["radio","diagnosis","mandarins","zalilo"]},{"key":"профиль","label":"Профиль","tasks":["radio","thermometers","mandarins","blur"]},{"key":"все","label":"Все","tasks":["radio","diagnosis","thermometers","mandarins","zalilo","blur"]}],"tasks":[{"key":"radio","title":"Школьное радио","short":"Радио","platform":"Google-форма","groups":["база","профиль"],"max":100,"ok":true,"updated_at":"2026-12-13T13:10:00+03:00","error":null,"count":22},{"key":"diagnosis","title":"Экспертный диагноз","short":"Диагноз","platform":"Colloq","groups":["база"],"url":"https://example.org/d","max":100,"ok":true,"updated_at":"2026-12-13T13:10:00+03:00","error":null,"count":5},{"key":"thermometers","title":"Пятьдесят термометров","short":"Термометры","platform":"Colloq","groups":["профиль"],"url":"https://example.org/t","max":100,"ok":true,"updated_at":"2026-12-13T13:10:00+03:00","error":null,"count":3},{"key":"mandarins","title":"Мандарины","short":"Мандарины","platform":"SML","groups":["база","профиль"],"url":"https://example.org/m","max":100,"ok":true,"updated_at":"2026-12-13T13:10:00+03:00","error":null,"count":25},{"key":"zalilo","title":"Залило","short":"Залило","platform":"SML","groups":["база"],"url":"https://example.org/z","max":100,"ok":true,"updated_at":"2026-12-13T13:10:00+03:00","error":null,"count":16},{"key":"blur","title":"Смазанный кадр","short":"Смазанный кадр","platform":"Colloq","groups":["профиль"],"url":"https://example.org/b","max":100,"ok":false,"updated_at":"2026-12-13T13:10:00+03:00","error":"Лидерборд этого соревнования видят только его участники.","count":2}],"rows":[{"name":"Вера Белова","nick":false,"group":"база","group_source":"radio","aliases":[],"tasks":{"radio":{"points":100,"raw":"120/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":88.47,"raw":"0.2430","submissions":6,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":76.28,"raw":"0.3717","submissions":8,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":264.75,"профиль":188.47,"все":264.75},"solved":{"база":3,"профиль":2,"все":3},"total":264.75},{"name":"Злата Орлова","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"radio":{"points":73.52,"raw":"88/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":64.31,"raw":"0.9149","submissions":1,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":83.02,"raw":"0.2491","submissions":1,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":220.85,"профиль":137.83,"все":220.85},"solved":{"база":3,"профиль":2,"все":3},"total":220.85},{"name":"Алиса Миронова","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"radio":{"points":29.2,"raw":"35/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":69.35,"raw":"0.3949","submissions":4,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":100,"raw":"0.9749","submissions":5,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":198.55,"профиль":98.55,"все":198.55},"solved":{"база":3,"профиль":2,"все":3},"total":198.55},{"name":"@nick_5_tg","nick":true,"group":"профиль","group_source":"task","aliases":[],"tasks":{"blur":{"points":79.03,"raw":"0.3265","submissions":4,"last":"2026-12-13T12:40:00+03:00"},"thermometers":{"points":100,"raw":"0.7983","submissions":2,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":0,"профиль":179.03,"все":179.03},"solved":{"база":0,"профиль":2,"все":2},"total":179.03},{"name":"Таисия Зайцева","nick":false,"group":"база","group_source":"roster","aliases":["user19"],"tasks":{"mandarins":{"points":84.25,"raw":"0.0777","submissions":7,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":72.28,"raw":"0.9442","submissions":1,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":156.53,"профиль":84.25,"все":156.53},"solved":{"база":2,"профиль":1,"все":2},"total":156.53},{"name":"Тимофей Жуков","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"radio":{"points":55.18,"raw":"66/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":100,"raw":"0.2132","submissions":5,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":155.18,"профиль":155.18,"все":155.18},"solved":{"база":2,"профиль":2,"все":2},"total":155.18},{"name":"Матвей Ершов","nick":false,"group":"профиль","group_source":"roster","aliases":[],"tasks":{"radio":{"points":54.84,"raw":"66/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":97.54,"raw":"0.8037","submissions":4,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":152.38,"профиль":152.38,"все":152.38},"solved":{"база":2,"профиль":2,"все":2},"total":152.38},{"name":"Фёдор Тихонов","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"radio":{"points":13.58,"raw":"16/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":55.72,"raw":"0.9205","submissions":5,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":77.86,"raw":"0.1432","submissions":4,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":147.16,"профиль":69.3,"все":147.16},"solved":{"база":3,"профиль":2,"все":3},"total":147.16},{"name":"Никита Козлов","nick":false,"group":"база","group_source":"radio","aliases":["user16"],"tasks":{"radio":{"points":68,"raw":"82/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":76.17,"raw":"0.3310","submissions":9,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":144.17,"профиль":144.17,"все":144.17},"solved":{"база":2,"профиль":2,"все":2},"total":144.17},{"name":"Марк Блинов","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"radio":{"points":35.99,"raw":"43/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":30.64,"raw":"0.9048","submissions":8,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":74.74,"raw":"0.2934","submissions":3,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":141.37,"профиль":66.63,"все":141.37},"solved":{"база":3,"профиль":2,"все":3},"total":141.37},{"name":"София Комарова","nick":false,"group":null,"group_source":null,"aliases":[],"tasks":{"radio":{"points":37.99,"raw":"46/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":100,"raw":"0.5996","submissions":8,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":137.99,"профиль":137.99,"все":137.99},"solved":{"база":2,"профиль":2,"все":2},"total":137.99},{"name":"Егор Фомин","nick":false,"group":"база","group_source":"radio","aliases":[],"tasks":{"radio":{"points":55.06,"raw":"66/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":58.1,"raw":"0.8466","submissions":7,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":24.82,"raw":"0.0668","submissions":1,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":137.98,"профиль":113.16,"все":137.98},"solved":{"база":3,"профиль":2,"все":3},"total":137.98},{"name":"Яна Кудрявцева","nick":false,"group":"база","group_source":"radio","aliases":[],"tasks":{"radio":{"points":0,"raw":"0/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":56.27,"raw":"0.8487","submissions":2,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":77.97,"raw":"0.1691","submissions":8,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":134.24,"профиль":56.27,"все":134.24},"solved":{"база":2,"профиль":1,"все":2},"total":134.24},{"name":"Максим Морозов","nick":false,"group":"база","group_source":"radio","aliases":[],"tasks":{"radio":{"points":55.31,"raw":"66/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":68.84,"raw":"0.0599","submissions":8,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":124.15,"профиль":124.15,"все":124.15},"solved":{"база":2,"профиль":2,"все":2},"total":124.15},{"name":"@nick_7_tg","nick":true,"group":"профиль","group_source":"task","aliases":[],"tasks":{"blur":{"points":100,"raw":"0.3485","submissions":2,"last":"2026-12-13T12:40:00+03:00"},"thermometers":{"points":23.36,"raw":"0.0371","submissions":6,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":0,"профиль":123.36,"все":123.36},"solved":{"база":0,"профиль":2,"все":2},"total":123.36},{"name":"Мария Комарова","nick":false,"group":"база","group_source":"roster","aliases":["user29"],"tasks":{"mandarins":{"points":56.91,"raw":"0.4722","submissions":1,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":58.98,"raw":"0.1791","submissions":5,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":115.89,"профиль":56.91,"все":115.89},"solved":{"база":2,"профиль":1,"все":2},"total":115.89},{"name":"Олег Тихонов","nick":false,"group":"база","group_source":"radio","aliases":[],"tasks":{"radio":{"points":6.24,"raw":"7/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":0,"raw":"0.4874","submissions":1,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":66.94,"raw":"0.4289","submissions":1,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":112.24,"профиль":45.3,"все":112.24},"solved":{"база":3,"профиль":2,"все":3},"total":112.24},{"name":"Полина Носова","nick":false,"group":"база","group_source":"roster","aliases":[],"tasks":{"radio":{"points":45.66,"raw":"55/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":62.02,"raw":"0.6295","submissions":5,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":107.68,"профиль":45.66,"все":107.68},"solved":{"база":2,"профиль":1,"все":2},"total":107.68},{"name":"Артём Гусев","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"radio":{"points":61.28,"raw":"74/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":30.12,"raw":"0.4530","submissions":3,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":91.4,"профиль":91.4,"все":91.4},"solved":{"база":2,"профиль":2,"все":2},"total":91.4},{"name":"@nick_6_tg","nick":true,"group":"профиль","group_source":"task","aliases":[],"tasks":{"thermometers":{"points":90.05,"raw":"0.9000","submissions":2,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":0,"профиль":90.05,"все":90.05},"solved":{"база":0,"профиль":1,"все":1},"total":90.05},{"name":"@nick_3_tg","nick":true,"group":"база","group_source":"task","aliases":[],"tasks":{"diagnosis":{"points":87.97,"raw":"0.4105","submissions":7,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":87.97,"профиль":0,"все":87.97},"solved":{"база":1,"профиль":0,"все":1},"total":87.97},{"name":"Иван Гусев","nick":false,"group":"база","group_source":"roster","aliases":[],"tasks":{"radio":{"points":17.3,"raw":"21/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":64.79,"raw":"0.9840","submissions":2,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":2.34,"raw":"0.4465","submissions":9,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":84.43,"профиль":82.09,"все":84.43},"solved":{"база":3,"профиль":2,"все":3},"total":84.43},{"name":"Глеб Дьяков","nick":false,"group":"база","group_source":"roster","aliases":[],"tasks":{"mandarins":{"points":51.79,"raw":"0.9994","submissions":2,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":28.9,"raw":"0.4531","submissions":6,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":80.69,"профиль":51.79,"все":80.69},"solved":{"база":2,"профиль":1,"все":2},"total":80.69},{"name":"Ульяна Карпова","nick":false,"group":null,"group_source":null,"aliases":[],"tasks":{"mandarins":{"points":80.08,"raw":"0.4748","submissions":6,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":80.08,"профиль":80.08,"все":80.08},"solved":{"база":1,"профиль":1,"все":1},"total":80.08},{"name":"Дмитрий Волков","nick":false,"group":"база","group_source":"task","aliases":["user4"],"tasks":{"radio":{"points":68.71,"raw":"82/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":10.79,"raw":"0.4573","submissions":5,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":79.5,"профиль":68.71,"все":79.5},"solved":{"база":2,"профиль":1,"все":2},"total":79.5},{"name":"Олег Смирнов","nick":false,"group":"профиль","group_source":"roster","aliases":["user26"],"tasks":{"radio":{"points":47.54,"raw":"57/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":30.36,"raw":"0.3154","submissions":8,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":77.9,"профиль":77.9,"все":77.9},"solved":{"база":2,"профиль":2,"все":2},"total":77.9},{"name":"@nick_4_tg","nick":true,"group":"база","group_source":"task","aliases":[],"tasks":{"diagnosis":{"points":77.59,"raw":"0.6255","submissions":1,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":77.59,"профиль":0,"все":77.59},"solved":{"база":1,"профиль":0,"все":1},"total":77.59},{"name":"Нина Новикова","nick":false,"group":"база","group_source":"radio","aliases":[],"tasks":{"radio":{"points":30.13,"raw":"36/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":44.97,"raw":"0.3090","submissions":1,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":75.1,"профиль":75.1,"все":75.1},"solved":{"база":2,"профиль":2,"все":2},"total":75.1},{"name":"Лев Соколов","nick":false,"group":"база","group_source":"roster","aliases":[],"tasks":{"mandarins":{"points":36.96,"raw":"0.2284","submissions":4,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":36.44,"raw":"0.7254","submissions":3,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":73.4,"профиль":36.96,"все":73.4},"solved":{"база":2,"профиль":1,"все":2},"total":73.4},{"name":"Ксения Сорокина","nick":false,"group":"база","group_source":"task","aliases":[],"tasks":{"mandarins":{"points":26.76,"raw":"0.8384","submissions":2,"last":"2026-12-13T12:40:00+03:00"},"zalilo":{"points":39.25,"raw":"0.5187","submissions":9,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":66.01,"профиль":26.76,"все":66.01},"solved":{"база":2,"профиль":1,"все":2},"total":66.01},{"name":"@nick_0_tg","nick":true,"group":"база","group_source":"task","aliases":[],"tasks":{"diagnosis":{"points":61.68,"raw":"0.9468","submissions":9,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":61.68,"профиль":0,"все":61.68},"solved":{"база":1,"профиль":0,"все":1},"total":61.68},{"name":"Роман Белов","nick":false,"group":"профиль","group_source":"roster","aliases":["user20"],"tasks":{"radio":{"points":19.32,"raw":"23/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"},"mandarins":{"points":34.59,"raw":"0.0802","submissions":2,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":53.91,"профиль":53.91,"все":53.91},"solved":{"база":2,"профиль":2,"все":2},"total":53.91},{"name":"Дарья Лебедева","nick":false,"group":null,"group_source":null,"aliases":[],"tasks":{"radio":{"points":37.59,"raw":"45/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":37.59,"профиль":37.59,"все":37.59},"solved":{"база":1,"профиль":1,"все":1},"total":37.59},{"name":"Ева Титова","nick":false,"group":null,"group_source":null,"aliases":["user13"],"tasks":{"radio":{"points":30.02,"raw":"36/120","submissions":null,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":30.02,"профиль":30.02,"все":30.02},"solved":{"база":1,"профиль":1,"все":1},"total":30.02},{"name":"@nick_1_tg","nick":true,"group":"база","group_source":"task","aliases":[],"tasks":{"diagnosis":{"points":18.23,"raw":"0.6144","submissions":3,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":18.23,"профиль":0,"все":18.23},"solved":{"база":1,"профиль":0,"все":1},"total":18.23},{"name":"Мария Новикова","nick":false,"group":null,"group_source":null,"aliases":[],"tasks":{"mandarins":{"points":14.09,"raw":"0.1862","submissions":8,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":14.09,"профиль":14.09,"все":14.09},"solved":{"база":1,"профиль":1,"все":1},"total":14.09},{"name":"@nick_2_tg","nick":true,"group":"база","group_source":"task","aliases":[],"tasks":{"diagnosis":{"points":13.3,"raw":"0.9062","submissions":2,"last":"2026-12-13T12:40:00+03:00"}},"totals":{"база":13.3,"профиль":0,"все":13.3},"solved":{"база":1,"профиль":0,"все":1},"total":13.3},{"name":"Анна Павлова","nick":false,"group":"профиль","group_source":"radio","aliases":[],"tasks":{},"totals":{"база":0,"профиль":0,"все":0},"solved":{"база":0,"профиль":0,"все":0},"total":0},{"name":"Иван Смирнов","nick":false,"group":"профиль","group_source":"roster","aliases":["user0"],"tasks":{},"totals":{"база":0,"профиль":0,"все":0},"solved":{"база":0,"профиль":0,"все":0},"total":0}]}
+</script><script>update();setInterval(update,30000);setInterval(tick,1000)</script></body></html>
