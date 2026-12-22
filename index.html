@@ -1,0 +1,2305 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Материалы — Лука Дуванов (NELKIO)</title>
+    <meta name="description" content="Презентации, выступления DANO, итоги среза и ML-соревнования Луки Дуванова (NELKIO) на Kaggle и StackMoreLayers." />
+    <meta name="author" content="Лука Дуванов" />
+    <link rel="canonical" href="https://nelkio.github.io/presentations/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="NELKIO" />
+    <meta property="og:title" content="Материалы — Лука Дуванов (NELKIO)" />
+    <meta property="og:description" content="Презентации, финалы DANO и 19 ML-соревнований по темам: kNN, бустинг, линейные модели, кластеризация, анализ данных и CV." />
+    <meta property="og:url" content="https://nelkio.github.io/presentations/" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <link rel="icon" href="https://nelkio.github.io/influence-web/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0c0f;
+        --surface: #15171c;
+        --surface-2: #1b1e24;
+        --surface-3: #22262e;
+        --hair: rgba(255, 255, 255, 0.08);
+        --hair-2: rgba(255, 255, 255, 0.14);
+        --text: #eceef2;
+        --text-soft: #b7bcc6;
+        --muted: #8d939e;
+        --blue: #3f8cff;
+        --gold: #f2c14e;
+        --green: #34d399;
+        --violet: #a78bfa;
+        --cyan: #67e8f9;
+        --pink: #ff6ad5;
+        --red: #ff6b6b;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        background:
+          radial-gradient(68% 42% at 50% 0%, rgba(63, 140, 255, 0.1), transparent 72%),
+          radial-gradient(45% 30% at 88% 12%, rgba(167, 139, 250, 0.06), transparent 70%),
+          var(--bg);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: calc(env(safe-area-inset-top, 0px) + 32px) 20px calc(env(safe-area-inset-bottom, 0px) + 56px);
+      }
+
+      /* Top nav matching root site pills */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+
+      .pill-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-2);
+        background: rgba(21, 23, 28, 0.78);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      }
+
+      .pill-link:hover {
+        background: var(--surface-2);
+        border-color: rgba(255, 255, 255, 0.28);
+        transform: translateY(-1px);
+      }
+
+      .pill-link:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .pill-link svg {
+        width: 15px;
+        height: 15px;
+        flex: none;
+      }
+
+      .pill-link .gh-mark {
+        fill: currentColor;
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .topbar-nav {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+
+      @media (min-width: 680px) {
+        .topbar-nav {
+          display: flex;
+        }
+      }
+
+      .nav-anchor {
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.15s, background 0.15s;
+      }
+
+      .nav-anchor:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-anchor:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      /* Hero */
+      header.hero {
+        margin-bottom: 36px;
+      }
+
+      h1 {
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 700;
+        font-size: clamp(32px, 6vw, 52px);
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        margin: 0;
+      }
+
+      .hero-sub {
+        margin: 12px 0 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      @media (min-width: 360px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 720px) {
+        .stats {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .stats li {
+        padding: 16px 16px 15px;
+        border-radius: 18px;
+        border: 1px solid rgba(var(--st-rgb, 63, 140, 255), 0.34);
+        background:
+          radial-gradient(120% 90% at 0% 0%, rgba(var(--st-rgb, 63, 140, 255), 0.16), transparent 62%),
+          var(--surface);
+        box-shadow: 0 16px 40px -30px rgba(var(--st-rgb, 63, 140, 255), 0.7);
+      }
+
+      .stats li.blue {
+        --st-rgb: 63, 140, 255;
+        --st-hi: #e3edff;
+        --st-lo: #6fa8ff;
+      }
+
+      .stats li.violet {
+        --st-rgb: 167, 139, 250;
+        --st-hi: #f2edff;
+        --st-lo: #b79eff;
+      }
+
+      .stats li.green {
+        --st-rgb: 52, 211, 153;
+        --st-hi: #dcfff1;
+        --st-lo: #34d399;
+      }
+
+      .stats li.gold {
+        --st-rgb: 242, 193, 78;
+        --st-hi: #fff3cf;
+        --st-lo: #f2c14e;
+      }
+
+      .stats strong {
+        display: block;
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 700;
+        font-size: clamp(20px, 2.5vw, 24px);
+        letter-spacing: -0.02em;
+        background: linear-gradient(100deg, var(--st-hi), var(--st-lo) 75%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .stats li > span {
+        display: block;
+        margin-top: 5px;
+        color: var(--text-soft);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.38;
+      }
+
+      /* Section headings */
+      section {
+        margin-top: 64px;
+      }
+
+      section#decks {
+        margin-top: 44px;
+      }
+
+      .eyebrow {
+        margin-bottom: 8px;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 700;
+        font-size: clamp(22px, 3.8vw, 32px);
+        letter-spacing: -0.02em;
+        margin: 0;
+        line-height: 1.16;
+      }
+
+      .sec-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* Presentation cards — mirrors nelkio.github.io .card */
+      .deck-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .deck-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: 22px;
+        border: 1px solid var(--hair);
+        background: var(--surface);
+        color: inherit;
+        text-decoration: none;
+        overflow: hidden;
+        transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--hair-2);
+        background: var(--surface-2);
+      }
+
+      .card:active {
+        transform: scale(0.99);
+      }
+
+      .card .hit:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: -2px;
+      }
+
+      .card:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
+      }
+
+      .card .hit {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+      }
+
+      .cover {
+        position: relative;
+        flex: none;
+        height: 152px;
+        border-bottom: 1px solid var(--hair);
+        overflow: hidden;
+        background: #14161e;
+      }
+
+      .cover svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .cover-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(11, 12, 15, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .alt-action {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(11, 12, 15, 0.74);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+      }
+
+      .alt-action:hover {
+        background: rgba(11, 12, 15, 0.94);
+        border-color: rgba(255, 255, 255, 0.36);
+      }
+
+      .alt-action:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .alt-action svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .card-body {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 20px 20px;
+      }
+
+      .card-title {
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.28;
+        letter-spacing: -0.01em;
+      }
+
+      .card-desc {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.48;
+      }
+
+      .card-meta {
+        margin-top: 10px;
+        color: var(--text-soft);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .go {
+        flex: none;
+        align-self: flex-end;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: var(--blue);
+        color: #fff;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 22px -12px var(--blue);
+        transition: transform 0.15s, filter 0.15s;
+      }
+
+      .card:hover .go {
+        filter: brightness(1.08);
+        transform: translateX(1px);
+      }
+
+      .go svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Competitions Controls */
+      .controls {
+        padding: 16px;
+        border-radius: 20px;
+        border: 1px solid var(--hair);
+        background: rgba(21, 23, 28, 0.88);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .controls-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .search-wrap {
+        position: relative;
+        flex: 1 1 260px;
+        display: flex;
+        align-items: center;
+        background: var(--bg);
+        border: 1px solid var(--hair-2);
+        border-radius: 13px;
+        padding: 0 12px;
+        height: 42px;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+
+      .search-wrap:focus-within {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(63, 140, 255, 0.18);
+      }
+
+      .search-wrap svg.search-icon {
+        width: 17px;
+        height: 17px;
+        color: var(--muted);
+        flex: none;
+        margin-right: 9px;
+      }
+
+      .search-wrap input {
+        flex: 1;
+        min-width: 0;
+        background: none;
+        border: 0;
+        outline: none;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .search-wrap input::placeholder {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .search-kbd {
+        flex: none;
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid var(--hair-2);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        pointer-events: none;
+      }
+
+      .search-clear {
+        display: none;
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--surface-2);
+        color: var(--text-soft);
+        cursor: pointer;
+        place-items: center;
+        padding: 0;
+      }
+
+      .search-clear.visible {
+        display: grid;
+      }
+
+      .search-clear:hover {
+        background: var(--surface-3);
+        color: #fff;
+      }
+
+      .search-clear:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .select-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .ctrl-select {
+        height: 42px;
+        padding: 0 32px 0 12px;
+        border-radius: 13px;
+        border: 1px solid var(--hair-2);
+        background:
+          var(--bg)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238d939e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+          no-repeat right 10px center;
+        -webkit-appearance: none;
+        appearance: none;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+
+      .ctrl-select:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      .ctrl-select:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .view-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 13px;
+        border: 1px solid var(--hair-2);
+        background: var(--bg);
+        gap: 2px;
+        height: 42px;
+      }
+
+      .view-btn {
+        border: 0;
+        background: none;
+        border-radius: 9px;
+        padding: 0 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+
+      .view-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .view-btn:hover {
+        color: var(--text);
+      }
+
+      .view-btn[aria-pressed='true'] {
+        background: var(--surface-3);
+        color: #fff;
+      }
+
+      .view-btn:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 1px;
+      }
+
+      /* Topic filter chips */
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-2);
+        background: var(--bg);
+        color: var(--text-soft);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
+      }
+
+      .chip:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+        color: var(--text);
+      }
+
+      .chip[aria-pressed='true'] {
+        border-color: var(--chip-acc, var(--blue));
+        background: rgba(var(--chip-rgb, 63, 140, 255), 0.16);
+        color: #fff;
+      }
+
+      .chip:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .chip-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--chip-acc, var(--blue));
+        flex: none;
+      }
+
+      .chip-count {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chip[aria-pressed='true'] .chip-count {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* Secondary compact filter bar */
+      .controls-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        border-top: 1px solid var(--hair);
+      }
+
+      .seg-filters {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .seg {
+        display: inline-flex;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid var(--hair);
+        background: var(--bg);
+        gap: 2px;
+      }
+
+      .seg::-webkit-scrollbar {
+        display: none;
+      }
+
+      .seg button {
+        border: 0;
+        background: none;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+        white-space: nowrap;
+      }
+
+      .seg button:hover {
+        color: var(--text);
+      }
+
+      .seg button[aria-pressed='true'] {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .seg button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 1px;
+      }
+
+      .status-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .reset-btn {
+        border: 1px solid var(--hair-2);
+        background: var(--surface-2);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+      }
+
+      .reset-btn:hover {
+        background: var(--surface-3);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .reset-btn:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .reset-btn[hidden] {
+        display: none;
+      }
+
+      /* Topic groups & competition grid */
+      #comp-root {
+        margin-top: 26px;
+      }
+
+      .topic-group + .topic-group {
+        margin-top: 34px;
+      }
+
+      .group-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--hair);
+      }
+
+      .group-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+      }
+
+      .group-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--acc, var(--blue));
+        box-shadow: 0 0 0 4px rgba(var(--acc-rgb, 63, 140, 255), 0.16);
+        flex: none;
+      }
+
+      .group-count {
+        flex: none;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--hair);
+        background: var(--surface);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .comp-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 620px) {
+        .comp-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 960px) {
+        .comp-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .comp-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px 18px 16px;
+        border-radius: 18px;
+        border: 1px solid var(--hair);
+        background:
+          radial-gradient(95% 80% at 0% 0%, rgba(var(--acc-rgb, 63, 140, 255), 0.1), transparent 65%),
+          var(--surface);
+        color: inherit;
+        text-decoration: none;
+        transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+        min-width: 0;
+      }
+
+      .comp-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(var(--acc-rgb, 63, 140, 255), 0.45);
+        background:
+          radial-gradient(95% 80% at 0% 0%, rgba(var(--acc-rgb, 63, 140, 255), 0.15), transparent 65%),
+          var(--surface-2);
+      }
+
+      .comp-card:active {
+        transform: scale(0.99);
+      }
+
+      .comp-card:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .comp-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .comp-badges {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-2);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      .tag.kaggle {
+        border-color: rgba(32, 190, 255, 0.42);
+        color: #7cd8ff;
+        background: rgba(32, 190, 255, 0.1);
+      }
+
+      .tag.sml {
+        border-color: rgba(167, 139, 250, 0.45);
+        color: #c9b8ff;
+        background: rgba(167, 139, 250, 0.1);
+      }
+
+      .tag.track {
+        border-color: var(--hair);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+      }
+
+      .tag.topic {
+        border-color: rgba(var(--acc-rgb, 63, 140, 255), 0.38);
+        color: color-mix(in srgb, var(--acc, var(--blue)) 78%, #fff);
+        background: rgba(var(--acc-rgb, 63, 140, 255), 0.1);
+      }
+
+      .tag.metric {
+        border-color: var(--hair-2);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .comp-date {
+        flex: none;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .comp-title {
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 600;
+        font-size: 15.5px;
+        line-height: 1.32;
+        letter-spacing: -0.01em;
+        margin: 2px 0 0;
+      }
+
+      .comp-desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.48;
+        flex: 1;
+      }
+
+      .comp-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 10px;
+        margin-top: 2px;
+        border-top: 1px solid var(--hair);
+      }
+
+      .comp-foot-left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .comp-task {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .ext-arrow {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--hair-2);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-soft);
+        transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+      }
+
+      .ext-arrow svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .comp-card:hover .ext-arrow {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+        transform: translate(1px, -1px);
+      }
+
+      /* Table view */
+      .table-wrap {
+        border-radius: 18px;
+        border: 1px solid var(--hair);
+        background: var(--surface);
+        overflow-x: auto;
+      }
+
+      table.comp-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 740px;
+      }
+
+      .comp-table th {
+        text-align: left;
+        padding: 0;
+        border-bottom: 1px solid var(--hair-2);
+        background: rgba(255, 255, 255, 0.025);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .comp-table th button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 13px 14px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-transform: inherit;
+        letter-spacing: inherit;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .comp-table th button:hover {
+        color: var(--text);
+      }
+
+      .comp-table th button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: -2px;
+      }
+
+      .comp-table th[aria-sort] button {
+        color: #fff;
+      }
+
+      .comp-table th .sort-ind {
+        font-size: 10px;
+        color: var(--blue);
+      }
+
+      .comp-table td {
+        padding: 13px 14px;
+        border-top: 1px solid var(--hair);
+        vertical-align: top;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .comp-table tbody tr {
+        transition: background 0.12s;
+      }
+
+      .comp-table tbody tr:hover {
+        background: var(--surface-2);
+      }
+
+      .row-title-link {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .row-title-link:hover {
+        color: #8ab8ff;
+      }
+
+      .row-title-link:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .row-desc {
+        margin-top: 3px;
+        font-size: 12.5px;
+        color: var(--muted);
+        font-weight: 500;
+        line-height: 1.4;
+        max-width: 380px;
+      }
+
+      .td-date {
+        white-space: nowrap;
+        color: var(--text-soft);
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .td-hint {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      /* Empty state */
+      .empty {
+        padding: 48px 20px;
+        text-align: center;
+        border-radius: 20px;
+        border: 1px dashed var(--hair-2);
+        background: rgba(21, 23, 28, 0.55);
+      }
+
+      .empty h3 {
+        margin: 0;
+        font-family: 'Unbounded', 'Manrope', sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+      }
+
+      .empty p {
+        margin: 8px 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 56px;
+        padding-top: 22px;
+        border-top: 1px solid var(--hair);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      footer .foot-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      footer a {
+        color: var(--text-soft);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      footer a:hover {
+        color: var(--text);
+      }
+
+      footer a:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      @media (max-width: 639px) {
+        main {
+          padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+        }
+
+        .topbar {
+          margin-bottom: 24px;
+        }
+
+        .controls {
+          padding: 13px;
+        }
+
+        .select-group {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: 100%;
+        }
+
+        .ctrl-select {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .view-switch {
+          grid-column: 1 / -1;
+          justify-content: center;
+        }
+
+        .view-btn {
+          flex: 1;
+          justify-content: center;
+        }
+
+        .seg button {
+          padding: 4px 9px;
+          font-size: 11.5px;
+        }
+
+        .search-kbd {
+          display: none;
+        }
+
+        .card-title {
+          font-size: 16.5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="topbar" aria-label="Навигация">
+        <a class="pill-link" href="https://nelkio.github.io/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6" />
+          </svg>
+          NELKIO
+        </a>
+        <div class="topbar-right">
+          <div class="topbar-nav">
+            <a class="nav-anchor" href="#decks">Презентации</a>
+            <a class="nav-anchor" href="#competitions">Соревнования</a>
+          </div>
+          <a class="pill-link" href="https://github.com/NELKIO/presentations" target="_blank" rel="noopener">
+            <svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <h1>Материалы</h1>
+        <p class="hero-sub">Презентации, финалы олимпиады DANO, итоги среза и мои ML-соревнования для Т-Поколения ИИ и Сборной Москвы.</p>
+        <ul class="stats" id="stats" aria-label="Сводка"></ul>
+      </header>
+
+      <section id="decks" aria-labelledby="decks-title">
+        <div class="eyebrow">Презентации и страницы</div>
+        <div class="sec-head">
+          <h2 id="decks-title">Доклады и слайды</h2>
+          <p class="sec-note">Интерактивные страницы и PDF-файлы</p>
+        </div>
+        <div class="deck-grid" id="deck-grid"></div>
+      </section>
+
+      <section id="competitions" aria-labelledby="comp-title">
+        <div class="eyebrow">Kaggle и StackMoreLayers</div>
+        <div class="sec-head">
+          <h2 id="comp-title">Мои соревнования</h2>
+          <p class="sec-note">Фильтры по теме, площадке, треку и типу задачи</p>
+        </div>
+
+        <div class="controls" role="region" aria-label="Фильтры и сортировка соревнований">
+          <div class="controls-top">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input id="search-input" type="search" aria-label="Поиск по соревнованиям" placeholder="Поиск по задачам…" autocomplete="off" />
+              <span class="search-kbd" id="search-kbd" aria-hidden="true">/</span>
+              <button class="search-clear" id="search-clear" type="button" aria-label="Очистить поиск">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" width="12" height="12">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="select-group">
+              <select class="ctrl-select" id="task-select" aria-label="Тип задачи">
+                <option value="all">Любой тип</option>
+                <option value="classification">Классификация</option>
+                <option value="regression">Регрессия</option>
+                <option value="clustering">Кластеризация</option>
+                <option value="restoration">Восстановление</option>
+                <option value="selection">Выбор объектов</option>
+              </select>
+
+              <select class="ctrl-select" id="sort-select" aria-label="Сортировка">
+                <option value="topic">По темам</option>
+                <option value="newest">Сначала новые</option>
+                <option value="oldest">Сначала старые</option>
+                <option value="title">По названию</option>
+                <option value="platform">По площадке</option>
+              </select>
+
+              <div class="view-switch" role="group" aria-label="Вид списка">
+                <button class="view-btn" type="button" data-view="grid" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                  Сетка
+                </button>
+                <button class="view-btn" type="button" data-view="table" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                  Таблица
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-row" id="topic-chips" role="group" aria-label="Фильтр по теме"></div>
+
+          <div class="controls-bottom">
+            <div class="seg-filters">
+              <div class="seg" id="platform-seg" role="group" aria-label="Площадка">
+                <button type="button" data-platform="all" aria-pressed="true">Все площадки</button>
+                <button type="button" data-platform="kaggle" aria-pressed="false">Kaggle</button>
+                <button type="button" data-platform="sml" aria-pressed="false">SML</button>
+              </div>
+              <div class="seg" id="track-seg" role="group" aria-label="Трек">
+                <button type="button" data-track="all" aria-pressed="true">Все треки</button>
+                <button type="button" data-track="tgen" aria-pressed="false">Т-Поколение</button>
+                <button type="button" data-track="msk" aria-pressed="false">Сборная Москвы</button>
+              </div>
+            </div>
+            <div class="status-bar">
+              <span id="result-count" aria-live="polite"></span>
+              <button class="reset-btn" id="reset-btn" type="button" hidden>Сбросить</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="comp-root"></div>
+      </section>
+
+      <footer>
+        <span>© NELKIO</span>
+        <div class="foot-links">
+          <a href="https://nelkio.github.io/">Главная</a>
+          <a href="https://github.com/NELKIO/presentations" target="_blank" rel="noopener">Исходники на GitHub</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      'use strict';
+
+      const TOPICS = [
+        { id: 'knn', label: 'kNN', full: 'Метрические методы (kNN)', color: '#67e8f9', rgb: '103, 232, 249' },
+        { id: 'boosting', label: 'Бустинг и FE', full: 'Градиентный бустинг и feature engineering', color: '#3f8cff', rgb: '63, 140, 255' },
+        { id: 'linear', label: 'Линейные модели', full: 'Линейные модели', color: '#a78bfa', rgb: '167, 139, 250' },
+        { id: 'clustering', label: 'Кластеризация', full: 'Кластеризация', color: '#ff6ad5', rgb: '255, 106, 213' },
+        { id: 'eda', label: 'Анализ данных', full: 'Анализ данных (EDA)', color: '#f2c14e', rgb: '242, 193, 78' },
+        { id: 'cv', label: 'CV', full: 'Компьютерное зрение', color: '#34d399', rgb: '52, 211, 153' },
+      ];
+      const TOPIC_MAP = Object.fromEntries(TOPICS.map((t, i) => [t.id, { ...t, order: i }]));
+
+      const TASK_LABELS = {
+        classification: 'Классификация',
+        regression: 'Регрессия',
+        clustering: 'Кластеризация',
+        restoration: 'Восстановление',
+        selection: 'Выбор объектов',
+      };
+
+      const TRACK_LABELS = {
+        tgen: 'Т-Поколение',
+        msk: 'Сборная Москвы',
+      };
+
+      const PLATFORM_LABELS = {
+        kaggle: 'Kaggle',
+        sml: 'SML',
+      };
+
+      const DECKS = [
+        {
+          title: 'Линейные модели',
+          desc: 'Интерактивная презентация: линейная и логистическая регрессия, регуляризация, визуализации и квизы.',
+          badge: 'Интерактив + PDF',
+          meta: 'Ноябрь 2026',
+          url: './linear-models/',
+          altLabel: 'PDF',
+          altUrl: './linear-models/linear-models.pdf',
+          cover: `
+            <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="g-lm" cx="30%" cy="20%" r="80%">
+                  <stop stop-color="#3a3363"/>
+                  <stop offset="1" stop-color="#141521"/>
+                </radialGradient>
+                <linearGradient id="l-lm" x1="0" y1="1" x2="1" y2="0">
+                  <stop stop-color="#a78bfa"/>
+                  <stop offset="1" stop-color="#3f8cff"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="240" fill="url(#g-lm)"/>
+              <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+                <path d="M80 40v170M180 40v170M280 40v170M380 40v170M480 40v170M560 40v170"/>
+                <path d="M60 70h520M60 120h520M60 170h520"/>
+              </g>
+              <path d="M76 190L566 56" stroke="url(#l-lm)" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M76 192 C190 192 250 185 320 120 C390 55 450 48 566 48" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.72"/>
+              <g fill="#c4b5fd">
+                <circle cx="120" cy="182" r="5"/><circle cx="164" cy="156" r="5"/>
+                <circle cx="212" cy="166" r="5"/><circle cx="268" cy="128" r="5"/>
+                <circle cx="322" cy="134" r="5"/><circle cx="366" cy="100" r="5"/>
+                <circle cx="426" cy="106" r="5"/><circle cx="478" cy="70" r="5"/>
+                <circle cx="524" cy="78" r="5"/>
+              </g>
+            </svg>`,
+        },
+        {
+          title: 'Срез 13.12.2026',
+          desc: 'Общий интерактивный рейтинг результатов среза с поиском и режимом проектора.',
+          badge: 'Рейтинг',
+          meta: 'Декабрь 2026',
+          url: './srez-2026-12-13/',
+          cover: `
+            <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="g-sr" cx="50%" cy="15%" r="85%">
+                  <stop stop-color="#1d355b"/>
+                  <stop offset="1" stop-color="#0d1424"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="240" fill="url(#g-sr)"/>
+              <g opacity="0.9">
+                <rect x="148" y="128" width="96" height="82" rx="12" fill="rgba(169,201,255,0.16)" stroke="rgba(169,201,255,0.5)" stroke-width="2"/>
+                <rect x="272" y="84" width="96" height="126" rx="12" fill="rgba(255,220,87,0.18)" stroke="rgba(255,220,87,0.72)" stroke-width="2.5"/>
+                <rect x="396" y="148" width="96" height="62" rx="12" fill="rgba(255,158,108,0.15)" stroke="rgba(255,158,108,0.48)" stroke-width="2"/>
+                <text x="196" y="176" text-anchor="middle" fill="#d7e7ff" font-family="Unbounded, sans-serif" font-weight="700" font-size="22">2</text>
+                <text x="320" y="138" text-anchor="middle" fill="#ffdc57" font-family="Unbounded, sans-serif" font-weight="700" font-size="28">1</text>
+                <text x="444" y="187" text-anchor="middle" fill="#ffae7a" font-family="Unbounded, sans-serif" font-weight="700" font-size="20">3</text>
+              </g>
+              <g fill="#a6c8ff" opacity="0.45">
+                <circle cx="96" cy="56" r="2.5"/><circle cx="192" cy="40" r="1.8"/>
+                <circle cx="446" cy="48" r="2.2"/><circle cx="534" cy="72" r="2"/>
+                <circle cx="512" cy="144" r="1.5"/><circle cx="110" cy="150" r="1.5"/>
+              </g>
+            </svg>`,
+        },
+        {
+          title: 'Финал DANO’25',
+          desc: 'Влияет ли цена квадратного метра на задержки сдачи новостроек в Новой Москве.',
+          badge: 'PDF · Олимпиада',
+          meta: 'Декабрь 2025',
+          url: './dano/dano-2025.pdf',
+          cover: `
+            <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="g-d25" cx="72%" cy="22%" r="85%">
+                  <stop stop-color="#3c341e"/>
+                  <stop offset="1" stop-color="#14151a"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="240" fill="url(#g-d25)"/>
+              <g fill="rgba(242,193,78,0.12)" stroke="rgba(242,193,78,0.48)" stroke-width="2" stroke-linejoin="round">
+                <rect x="130" y="114" width="66" height="96" rx="6"/>
+                <rect x="210" y="76" width="84" height="134" rx="6"/>
+                <rect x="308" y="98" width="70" height="112" rx="6"/>
+                <rect x="392" y="54" width="90" height="156" rx="6"/>
+              </g>
+              <g fill="rgba(242,193,78,0.45)">
+                <rect x="228" y="96" width="12" height="14" rx="2"/><rect x="250" y="96" width="12" height="14" rx="2"/>
+                <rect x="228" y="122" width="12" height="14" rx="2"/><rect x="250" y="122" width="12" height="14" rx="2"/>
+                <rect x="412" y="74" width="12" height="14" rx="2"/><rect x="434" y="74" width="12" height="14" rx="2"/>
+                <rect x="456" y="74" width="12" height="14" rx="2"/><rect x="412" y="102" width="12" height="14" rx="2"/>
+                <rect x="434" y="102" width="12" height="14" rx="2"/><rect x="456" y="102" width="12" height="14" rx="2"/>
+              </g>
+              <path d="M90 176 Q260 156 540 72" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+        },
+        {
+          title: 'Финал DANO’24',
+          desc: 'Как активность клиента влияет на повторные заказы в «Городе», на данных Т-Банка.',
+          badge: 'PDF · Олимпиада',
+          meta: 'Декабрь 2024',
+          url: './dano/dano-2024.pdf',
+          cover: `
+            <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="g-d24" cx="24%" cy="76%" r="85%">
+                  <stop stop-color="#193b33"/>
+                  <stop offset="1" stop-color="#12161a"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="240" fill="url(#g-d24)"/>
+              <g fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.52)" stroke-width="2">
+                <rect x="116" y="156" width="54" height="54" rx="10"/>
+                <rect x="192" y="132" width="54" height="78" rx="10"/>
+                <rect x="268" y="114" width="54" height="96" rx="10"/>
+                <rect x="344" y="88" width="54" height="122" rx="10"/>
+                <rect x="420" y="64" width="54" height="146" rx="10"/>
+              </g>
+              <path d="M143 142 L219 118 L295 100 L371 74 L447 48" fill="none" stroke="#5ee3b4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#dcfff1">
+                <circle cx="143" cy="142" r="4.5"/><circle cx="219" cy="118" r="4.5"/>
+                <circle cx="295" cy="100" r="4.5"/><circle cx="371" cy="74" r="4.5"/>
+                <circle cx="447" cy="48" r="4.5"/>
+              </g>
+            </svg>`,
+        },
+      ];
+
+      const COMPETITIONS = [
+        // kNN
+        {
+          title: 'Где этот город?',
+          topic: 'knn',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'accuracy',
+          metricHint: 'accuracy (выше лучше)',
+          date: '2026-10-12',
+          desc: 'Восстановить страну города по координатам, часовому поясу и населению методом kNN.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-6-ml-baza-gde-etot-gorod',
+        },
+        {
+          title: 'Журнал движений датчика',
+          topic: 'knn',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'accuracy',
+          metricHint: 'accuracy (выше лучше)',
+          date: '2026-10-13',
+          desc: 'Определить действие с устройством по записям датчика движения методом kNN.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-6-ml-baza-zhurnal-dvizhenij-datchika',
+        },
+        {
+          title: 'Яндекс: 100 сайтов',
+          topic: 'knn',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'selection',
+          metric: 'своя метрика',
+          metricHint: 'accuracy фиксированного kNN-поиска по 100 сайтам',
+          date: '2026-10-12',
+          desc: 'Выбрать 100 опорных сайтов из 5 295, чтобы фиксированный kNN-поиск чаще угадывал тему запроса.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-6-ml-baza-yandeks-100-sajtov',
+        },
+
+        // Градиентный бустинг и FE
+        {
+          title: 'Доставка за час',
+          topic: 'boosting',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'accuracy',
+          metricHint: 'accuracy (выше лучше)',
+          date: '2026-11-08',
+          desc: 'Предсказать, опоздает ли доставка больше чем на 60 минут — модели только на деревьях решений.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-7-ml-baza-dostavka-za-chas',
+        },
+        {
+          title: 'Квест на время',
+          topic: 'boosting',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'regression',
+          metric: 'своя метрика',
+          metricHint: 'стоимость простоя и задержки (ниже лучше)',
+          date: '2026-11-14',
+          desc: 'Длительность игры в квест-комнате: справочники, история игроков и асимметричная цена ошибки.',
+          url: 'https://www.kaggle.com/competitions/moscow-ai-team-quest-na-vremya-2026',
+        },
+        {
+          title: 'Pokemon Fight',
+          topic: 'boosting',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'classification',
+          metric: 'Log Loss',
+          metricHint: 'Log Loss (ниже лучше)',
+          date: '2026-11-21',
+          desc: 'Вероятность победы первого тренера в дуэли покемонов 1 на 1 по справочникам видов и приёмов.',
+          url: 'https://www.kaggle.com/competitions/moscow-ai-team-pokemon-fight',
+        },
+        {
+          title: 'Заряд самоката',
+          topic: 'boosting',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'regression',
+          metric: 'MAE',
+          metricHint: 'MAE (ниже лучше)',
+          date: '2026-11-28',
+          desc: 'Расход заряда батареи по «грязному» train: анализ остатков, поиск испорченных строк и лосс под метрику.',
+          url: 'https://www.kaggle.com/competitions/ai-team-msk-scooter-charge',
+        },
+        {
+          title: 'Билеты в кино',
+          topic: 'boosting',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'regression',
+          metric: 'MAE',
+          metricHint: 'MAE (ниже лучше)',
+          date: '2026-12-03',
+          desc: 'Сколько билетов продадут на сеанс: склейка семи таблиц, разбор строк и дат, календарь и погода.',
+          url: 'https://www.kaggle.com/competitions/ai-team-msk-kino',
+        },
+        {
+          title: 'Помощь зала',
+          topic: 'boosting',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'classification',
+          metric: 'Log Loss',
+          metricHint: 'Log Loss (ниже лучше)',
+          date: '2026-12-12',
+          desc: 'По голосам зрителей викторины «правда или ложь» определить вероятность, что утверждение верно.',
+          url: 'https://www.kaggle.com/competitions/ai-team-msk-hall',
+        },
+
+        // Линейные модели
+        {
+          title: 'Чаевые мастеру',
+          topic: 'linear',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'ROC-AUC',
+          metricHint: 'ROC-AUC (выше лучше)',
+          date: '2026-11-12',
+          desc: 'Оставит ли клиент барбершопа чаевые: признаки из времени, one-hot и логистическая регрессия.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-10-ml-baza-chaevye-masteru',
+        },
+        {
+          title: 'Купленные признаки',
+          topic: 'linear',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'regression',
+          metric: 'RMSE',
+          metricHint: 'RMSE (ниже лучше)',
+          date: '2026-11-12',
+          desc: '400 признаков о клиентах банка, большинство бесполезны: отбор признаков и регуляризация.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-dz-10-ml-baza-kuplennye-priznaki',
+        },
+        {
+          title: 'Прогульщики Школы ***',
+          topic: 'linear',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'classification',
+          metric: 'ROC-AUC',
+          metricHint: 'ROC-AUC (выше лучше)',
+          date: '2026-11-27',
+          desc: 'Вероятность прогула урока в следующие три недели: feature engineering для логистической регрессии.',
+          url: 'https://www.kaggle.com/competitions/ai-team-msk-progul',
+        },
+
+        // Кластеризация
+        {
+          title: 'Тайные клубы школьного чата',
+          topic: 'clustering',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'clustering',
+          metric: 'ARI',
+          metricHint: 'Adjusted Rand Index (выше лучше)',
+          date: '2026-10-27',
+          desc: 'По лайкам и дизлайкам учеников на 12 школьных каналах восстановить четыре скрытых клуба.',
+          url: 'https://stackmorelayers.ai/competitions/tgen-clubs',
+        },
+        {
+          title: 'Аниме-сезон',
+          topic: 'clustering',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'clustering',
+          metric: 'ARI',
+          metricHint: 'Adjusted Rand Index (выше лучше)',
+          date: '2026-11-28',
+          desc: 'Восстановить жанры 12 000 аниме по статистике зрителей и эмбеддингам постеров; число кластеров неизвестно.',
+          url: 'https://www.kaggle.com/competitions/ai-team-msk-anime-season',
+        },
+        {
+          title: 'Итоги года меломана',
+          topic: 'clustering',
+          platform: 'kaggle',
+          track: 'msk',
+          task: 'clustering',
+          metric: 'ARI',
+          metricHint: 'Adjusted Rand Index (выше лучше)',
+          date: '2026-12-19',
+          desc: 'Разбить 12 000 любимых треков на группы по сценариям прослушивания; номера кластеров произвольны.',
+          url: 'https://www.kaggle.com/competitions/ai-team-msk-music-recap',
+        },
+
+        // Анализ данных
+        {
+          title: 'Мандарины',
+          topic: 'eda',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'accuracy',
+          metricHint: 'accuracy (выше лучше)',
+          date: '2026-12-13',
+          desc: 'По измерениям сканера на конвейере определить страну каждого мандарина; данные идут ящиками.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-srez-ml-mandariny',
+        },
+
+        // Компьютерное зрение
+        {
+          title: 'Два отдела',
+          topic: 'cv',
+          platform: 'sml',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'accuracy',
+          metricHint: 'accuracy (выше лучше)',
+          date: '2026-09-25',
+          desc: 'Одна ResNet-18 на два отдела: добавить голову для трёх новых классов и не сломать семь старых.',
+          url: 'https://stackmorelayers.ai/competitions/t-pokolenie-ii-ekzamen-ml-profil-dva-otdela',
+        },
+        {
+          title: 'Реставрация снимков',
+          topic: 'cv',
+          platform: 'kaggle',
+          track: 'tgen',
+          task: 'restoration',
+          metric: 'PSNR + время',
+          metricHint: 'PSNR со штрафом за время',
+          date: '2026-11-29',
+          desc: 'Восстановить испорченные кадры классическими методами (свёртки, фильтры) — быстро и без нейросетей.',
+          url: 'https://www.kaggle.com/competitions/t-pokolenie-ml-baza-restavraciya-snimkov',
+        },
+        {
+          title: 'Спасти датасет Васи',
+          topic: 'cv',
+          platform: 'kaggle',
+          track: 'tgen',
+          task: 'classification',
+          metric: 'balanced accuracy',
+          metricHint: 'balanced accuracy (выше лучше)',
+          date: '2026-11-29',
+          desc: 'Семинар по data-centric CV: фиксированная MobileNet, чинить можно только данные. Классификация фруктов.',
+          url: 'https://www.kaggle.com/competitions/t-pokolenie-ml-baza-spasti-dataset-vasi',
+        },
+      ];
+
+      const arrowRight =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      const arrowExt =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+      const docIcon =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+
+      const esc = (s) =>
+        String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+      const MONTHS_RU = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const fmtDate = (iso) => {
+        const [y, m, d] = iso.split('-').map(Number);
+        return `${d} ${MONTHS_RU[m - 1]} ${y}`;
+      };
+
+      const pluralTasks = (n) => {
+        const m10 = n % 10;
+        const m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return `${n} задача`;
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} задачи`;
+        return `${n} задач`;
+      };
+
+      // Render stats
+      const kaggleCount = COMPETITIONS.filter((c) => c.platform === 'kaggle').length;
+      const smlCount = COMPETITIONS.filter((c) => c.platform === 'sml').length;
+      document.getElementById('stats').innerHTML = [
+        { cls: 'blue', num: String(COMPETITIONS.length), label: `${kaggleCount} Kaggle · ${smlCount} SML` },
+        { cls: 'violet', num: String(TOPICS.length), label: 'тематических блоков ML' },
+        { cls: 'green', num: '2', label: 'интерактивных проекта: слайды и рейтинг' },
+        { cls: 'gold', num: '2', label: 'презентации финалов DANO (PDF)' },
+      ]
+        .map((s) => `<li class="${s.cls}"><strong>${esc(s.num)}</strong><span>${esc(s.label)}</span></li>`)
+        .join('');
+
+      // Render presentation cards
+      document.getElementById('deck-grid').innerHTML = DECKS.map((d) => {
+        const isExt = /^https?:/.test(d.url);
+        const rel = isExt ? ' target="_blank" rel="noopener"' : '';
+        const inner = `
+          <div class="cover">
+            ${d.cover}
+            <span class="cover-badge">${esc(d.badge)}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${esc(d.title)}</div>
+              <div class="card-desc">${esc(d.desc)}</div>
+              <div class="card-meta">${esc(d.meta)}</div>
+            </div>
+            <span class="go">${arrowRight}</span>
+          </div>`;
+        if (!d.altUrl) {
+          return `<a class="card" href="${esc(d.url)}"${rel}>${inner}</a>`;
+        }
+        return `
+          <div class="card">
+            ${inner}
+            <a class="hit" href="${esc(d.url)}"${rel} aria-label="${esc(d.title)}"></a>
+            <a class="alt-action" href="${esc(d.altUrl)}" aria-label="${esc(d.title)}: ${esc(d.altLabel)}">${docIcon}${esc(d.altLabel)}</a>
+          </div>`;
+      }).join('');
+
+      // State
+      const DEFAULTS = {
+        topic: 'all',
+        platform: 'all',
+        track: 'all',
+        task: 'all',
+        sort: 'topic',
+        dir: 'asc',
+        view: 'grid',
+        q: '',
+      };
+
+      const state = { ...DEFAULTS };
+
+      const validTopics = new Set(['all', ...TOPICS.map((t) => t.id)]);
+      const validPlatforms = new Set(['all', 'kaggle', 'sml']);
+      const validTracks = new Set(['all', 'tgen', 'msk']);
+      const validTasks = new Set(['all', ...Object.keys(TASK_LABELS)]);
+      const validSorts = new Set(['topic', 'newest', 'oldest', 'title', 'platform']);
+      const validViews = new Set(['grid', 'table']);
+
+      let urlTimer = null;
+      const DIR_SORTS = new Set(['topic', 'title', 'platform']);
+
+      function readUrlState() {
+        const p = new URLSearchParams(location.search);
+        if (validTopics.has(p.get('topic'))) state.topic = p.get('topic');
+        if (validPlatforms.has(p.get('platform'))) state.platform = p.get('platform');
+        if (validTracks.has(p.get('track'))) state.track = p.get('track');
+        if (validTasks.has(p.get('task'))) state.task = p.get('task');
+        if (validSorts.has(p.get('sort'))) state.sort = p.get('sort');
+        if (p.get('dir') === 'desc' && DIR_SORTS.has(state.sort)) state.dir = 'desc';
+        if (validViews.has(p.get('view'))) state.view = p.get('view');
+        if (p.get('q')) state.q = p.get('q');
+      }
+
+      function writeUrlStateNow() {
+        clearTimeout(urlTimer);
+        urlTimer = null;
+        const p = new URLSearchParams();
+        const normalized = {
+          ...state,
+          q: state.q.trim(),
+          dir: DIR_SORTS.has(state.sort) ? state.dir : 'asc',
+        };
+        for (const [k, def] of Object.entries(DEFAULTS)) {
+          if (normalized[k] !== def) p.set(k, normalized[k]);
+        }
+        const qs = p.toString();
+        const next = qs ? `${location.pathname}?${qs}${location.hash}` : `${location.pathname}${location.hash}`;
+        try {
+          history.replaceState(null, '', next);
+        } catch (_) {}
+      }
+
+      function writeUrlState(debounce = false) {
+        if (!debounce) {
+          writeUrlStateNow();
+          return;
+        }
+        clearTimeout(urlTimer);
+        urlTimer = setTimeout(writeUrlStateNow, 180);
+      }
+
+      // DOM refs
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      const searchKbd = document.getElementById('search-kbd');
+      const taskSelect = document.getElementById('task-select');
+      const sortSelect = document.getElementById('sort-select');
+      const topicChips = document.getElementById('topic-chips');
+      const platformSeg = document.getElementById('platform-seg');
+      const trackSeg = document.getElementById('track-seg');
+      const resultCount = document.getElementById('result-count');
+      const resetBtn = document.getElementById('reset-btn');
+      const compRoot = document.getElementById('comp-root');
+      const viewBtns = [...document.querySelectorAll('.view-btn')];
+
+      function renderTopicChips() {
+        const counts = {};
+        for (const c of COMPETITIONS) counts[c.topic] = (counts[c.topic] || 0) + 1;
+        const allChip = `<button class="chip" type="button" data-topic="all" aria-pressed="${state.topic === 'all'}">Все<span class="chip-count">${COMPETITIONS.length}</span></button>`;
+        const chips = TOPICS.map(
+          (t) =>
+            `<button class="chip" type="button" data-topic="${t.id}" style="--chip-acc:${t.color};--chip-rgb:${t.rgb}" aria-pressed="${state.topic === t.id}"><span class="chip-dot"></span>${esc(t.label)}<span class="chip-count">${counts[t.id] || 0}</span></button>`,
+        ).join('');
+        topicChips.innerHTML = allChip + chips;
+      }
+
+      function matchesFilters(c) {
+        if (state.topic !== 'all' && c.topic !== state.topic) return false;
+        if (state.platform !== 'all' && c.platform !== state.platform) return false;
+        if (state.track !== 'all' && c.track !== state.track) return false;
+        if (state.task !== 'all' && c.task !== state.task) return false;
+        if (state.q.trim()) {
+          const t = TOPIC_MAP[c.topic];
+          const hay = [
+            c.title,
+            c.desc,
+            c.metric,
+            c.metricHint,
+            t.label,
+            t.full,
+            PLATFORM_LABELS[c.platform],
+            TRACK_LABELS[c.track],
+            TASK_LABELS[c.task],
+          ]
+            .join(' ')
+            .toLowerCase();
+          const terms = state.q.trim().toLowerCase().split(/\s+/);
+          if (!terms.every((w) => hay.includes(w))) return false;
+        }
+        return true;
+      }
+
+      const ruCmp = (a, b) => a.localeCompare(b, 'ru');
+
+      function sortItems(items) {
+        const list = [...items];
+        if (state.sort === 'newest') {
+          list.sort((a, b) => b.date.localeCompare(a.date) || ruCmp(a.title, b.title));
+        } else if (state.sort === 'oldest') {
+          list.sort((a, b) => a.date.localeCompare(b.date) || ruCmp(a.title, b.title));
+        } else if (state.sort === 'title') {
+          list.sort((a, b) => ruCmp(a.title, b.title));
+        } else if (state.sort === 'platform') {
+          list.sort((a, b) => ruCmp(a.platform, b.platform) || b.date.localeCompare(a.date) || ruCmp(a.title, b.title));
+        } else {
+          list.sort((a, b) => TOPIC_MAP[a.topic].order - TOPIC_MAP[b.topic].order || a.date.localeCompare(b.date) || ruCmp(a.title, b.title));
+        }
+        if (state.dir === 'desc' && DIR_SORTS.has(state.sort)) {
+          list.reverse();
+        }
+        return list;
+      }
+
+      function compCardHtml(c, showTopicPill, headingTag = 'h3') {
+        const t = TOPIC_MAP[c.topic];
+        const topicTag = showTopicPill ? `<span class="tag topic">${esc(t.label)}</span>` : '';
+        return `
+          <a class="comp-card" href="${esc(c.url)}" target="_blank" rel="noopener" style="--acc:${t.color};--acc-rgb:${t.rgb}">
+            <div class="comp-top">
+              <div class="comp-badges">
+                <span class="tag ${c.platform}">${esc(PLATFORM_LABELS[c.platform])}</span>
+                <span class="tag track">${esc(TRACK_LABELS[c.track])}</span>
+              </div>
+              <time class="comp-date" datetime="${esc(c.date)}">${esc(fmtDate(c.date))}</time>
+            </div>
+            <${headingTag} class="comp-title">${esc(c.title)}</${headingTag}>
+            <p class="comp-desc">${esc(c.desc)}</p>
+            <div class="comp-foot">
+              <div class="comp-foot-left">
+                <span class="tag metric" title="${esc(c.metricHint)}">${esc(c.metric)}</span>
+                ${topicTag}
+                <span class="comp-task">${esc(TASK_LABELS[c.task])}</span>
+              </div>
+              <span class="ext-arrow">${arrowExt}</span>
+            </div>
+          </a>`;
+      }
+
+      function renderTable(items) {
+        const sortAttr = (col) => {
+          if (col === 'date' && (state.sort === 'newest' || state.sort === 'oldest')) {
+            return ` aria-sort="${state.sort === 'newest' ? 'descending' : 'ascending'}"`;
+          }
+          if (col === state.sort) {
+            return ` aria-sort="${state.dir === 'desc' ? 'descending' : 'ascending'}"`;
+          }
+          return '';
+        };
+        const sortInd = (col) => {
+          if (col === 'date' && state.sort === 'newest') return '<span class="sort-ind" aria-hidden="true">▼</span>';
+          if (col === 'date' && state.sort === 'oldest') return '<span class="sort-ind" aria-hidden="true">▲</span>';
+          if (col === state.sort) return `<span class="sort-ind" aria-hidden="true">${state.dir === 'desc' ? '▼' : '▲'}</span>`;
+          return '';
+        };
+        const rows = items
+          .map((c) => {
+            const t = TOPIC_MAP[c.topic];
+            return `
+              <tr style="--acc:${t.color};--acc-rgb:${t.rgb}">
+                <td>
+                  <a class="row-title-link" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)} <span style="color:var(--muted);font-size:12px" aria-hidden="true">↗</span></a>
+                  <div class="row-desc">${esc(c.desc)}</div>
+                </td>
+                <td><span class="tag topic">${esc(t.label)}</span></td>
+                <td>
+                  <span class="tag ${c.platform}">${esc(PLATFORM_LABELS[c.platform])}</span>
+                  <span class="td-hint">${esc(TRACK_LABELS[c.track])}</span>
+                </td>
+                <td>
+                  <span class="tag metric" title="${esc(c.metricHint)}">${esc(c.metric)}</span>
+                  <span class="td-hint">${esc(TASK_LABELS[c.task])}</span>
+                </td>
+                <td class="td-date">${esc(fmtDate(c.date))}</td>
+              </tr>`;
+          })
+          .join('');
+        return `
+          <div class="table-wrap">
+            <table class="comp-table" aria-label="Таблица соревнований">
+              <thead>
+                <tr>
+                  <th${sortAttr('title')}><button type="button" data-col="title">Название ${sortInd('title')}</button></th>
+                  <th${sortAttr('topic')}><button type="button" data-col="topic">Тема ${sortInd('topic')}</button></th>
+                  <th${sortAttr('platform')}><button type="button" data-col="platform">Площадка ${sortInd('platform')}</button></th>
+                  <th><span style="display:block;padding:13px 14px">Метрика</span></th>
+                  <th${sortAttr('date')}><button type="button" data-col="date">Дата ${sortInd('date')}</button></th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      }
+
+      function syncControls() {
+        searchInput.value = state.q;
+        const hasQ = state.q.trim().length > 0;
+        searchClear.classList.toggle('visible', state.q.length > 0);
+        searchKbd.style.display = state.q.length > 0 ? 'none' : '';
+        taskSelect.value = state.task;
+        sortSelect.value = state.sort;
+        topicChips.querySelectorAll('.chip').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic));
+        });
+        platformSeg.querySelectorAll('button').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.platform === state.platform));
+        });
+        trackSeg.querySelectorAll('button').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.track === state.track));
+        });
+        viewBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
+        });
+        const filtered =
+          state.topic !== 'all' ||
+          state.platform !== 'all' ||
+          state.track !== 'all' ||
+          state.task !== 'all' ||
+          hasQ;
+        resetBtn.hidden = !filtered;
+      }
+
+      function render(opts = {}) {
+        syncControls();
+        const filtered = sortItems(COMPETITIONS.filter(matchesFilters));
+        resultCount.textContent = `Показано ${filtered.length} из ${COMPETITIONS.length}`;
+
+        if (filtered.length === 0) {
+          compRoot.innerHTML = `
+            <div class="empty">
+              <h3>Ничего не найдено</h3>
+              <p>Попробуйте изменить запрос или сбросить часть фильтров.</p>
+              <button class="reset-btn" type="button" id="empty-reset">Сбросить фильтры</button>
+            </div>`;
+          document.getElementById('empty-reset').addEventListener('click', resetFilters);
+          writeUrlState(opts.debounceUrl);
+          return;
+        }
+
+        if (state.view === 'table') {
+          compRoot.innerHTML = renderTable(filtered);
+          compRoot.querySelectorAll('th button[data-col]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const col = btn.dataset.col;
+              if (col === 'date') {
+                state.sort = state.sort === 'newest' ? 'oldest' : 'newest';
+                state.dir = 'asc';
+              } else if (state.sort === col) {
+                state.dir = state.dir === 'asc' ? 'desc' : 'asc';
+              } else {
+                state.sort = col;
+                state.dir = 'asc';
+              }
+              render({ focusCol: col });
+            });
+          });
+          if (opts.focusCol) {
+            compRoot.querySelector(`th button[data-col="${opts.focusCol}"]`)?.focus();
+          }
+        } else if (state.sort === 'topic' && state.topic === 'all') {
+          const orderedTopics = state.dir === 'desc' ? [...TOPICS].reverse() : TOPICS;
+          const groups = orderedTopics
+            .map((t) => ({
+              topic: t,
+              items: filtered.filter((c) => c.topic === t.id),
+            }))
+            .filter((g) => g.items.length > 0);
+          compRoot.innerHTML = groups
+            .map(
+              (g) => `
+              <div class="topic-group" style="--acc:${g.topic.color};--acc-rgb:${g.topic.rgb}">
+                <div class="group-head">
+                  <h3 class="group-title"><span class="group-dot"></span>${esc(g.topic.full)}</h3>
+                  <span class="group-count">${esc(pluralTasks(g.items.length))}</span>
+                </div>
+                <div class="comp-grid">${g.items.map((c) => compCardHtml(c, false, 'h4')).join('')}</div>
+              </div>`,
+            )
+            .join('');
+        } else {
+          compRoot.innerHTML = `<div class="comp-grid">${filtered.map((c) => compCardHtml(c, true, 'h3')).join('')}</div>`;
+        }
+
+        writeUrlState(opts.debounceUrl);
+      }
+
+      function resetFilters() {
+        state.topic = 'all';
+        state.platform = 'all';
+        state.track = 'all';
+        state.task = 'all';
+        state.q = '';
+        render();
+      }
+
+      // Bindings
+      renderTopicChips();
+      readUrlState();
+
+      topicChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        state.topic = btn.dataset.topic;
+        render();
+      });
+
+      platformSeg.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        state.platform = btn.dataset.platform;
+        render();
+      });
+
+      trackSeg.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        state.track = btn.dataset.track;
+        render();
+      });
+
+      taskSelect.addEventListener('change', () => {
+        state.task = taskSelect.value;
+        render();
+      });
+
+      sortSelect.addEventListener('change', () => {
+        state.sort = sortSelect.value;
+        state.dir = 'asc';
+        render();
+      });
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.view = btn.dataset.view;
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.q = searchInput.value;
+        render({ debounceUrl: true });
+      });
+
+      searchClear.addEventListener('click', () => {
+        state.q = '';
+        render();
+        searchInput.focus();
+      });
+
+      resetBtn.addEventListener('click', resetFilters);
+
+      addEventListener('keydown', (e) => {
+        const ae = document.activeElement;
+        const inField =
+          ae && (ae.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName));
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape' && ae === searchInput) {
+          if (state.q) {
+            state.q = '';
+            render();
+          }
+          searchInput.blur();
+        }
+      });
+
+      render();
+    </script>
+    <noscript>
+      <div style="max-width: 1040px; margin: 0 auto; padding: 20px">
+        <p><strong>Материалы:</strong></p>
+        <ul>
+          <li><a href="./linear-models/">Линейные модели</a> · <a href="./linear-models/linear-models.pdf">PDF</a></li>
+          <li><a href="./srez-2026-12-13/">Срез 13.12.2026 — общий рейтинг</a></li>
+          <li><a href="./dano/dano-2025.pdf">Финал DANO’25 (PDF)</a></li>
+          <li><a href="./dano/dano-2024.pdf">Финал DANO’24 (PDF)</a></li>
+        </ul>
+        <p>Полный список соревнований доступен в <a href="https://github.com/NELKIO/presentations#мои-соревнования">README на GitHub</a>.</p>
+      </div>
+    </noscript>
+  </body>
+</html>
