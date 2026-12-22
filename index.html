@@ -168,7 +168,7 @@
 
       /* Hero */
       header.hero {
-        margin-bottom: 36px;
+        margin-bottom: 0;
       }
 
       h1 {
@@ -180,98 +180,13 @@
         margin: 0;
       }
 
-      .hero-sub {
-        margin: 12px 0 0;
-        max-width: 640px;
-        color: var(--muted);
-        font-size: 17px;
-        font-weight: 500;
-        line-height: 1.5;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-        margin: 26px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      @media (min-width: 360px) {
-        .stats {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (min-width: 720px) {
-        .stats {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-
-      .stats li {
-        padding: 16px 16px 15px;
-        border-radius: 18px;
-        border: 1px solid rgba(var(--st-rgb, 63, 140, 255), 0.34);
-        background:
-          radial-gradient(120% 90% at 0% 0%, rgba(var(--st-rgb, 63, 140, 255), 0.16), transparent 62%),
-          var(--surface);
-        box-shadow: 0 16px 40px -30px rgba(var(--st-rgb, 63, 140, 255), 0.7);
-      }
-
-      .stats li.blue {
-        --st-rgb: 63, 140, 255;
-        --st-hi: #e3edff;
-        --st-lo: #6fa8ff;
-      }
-
-      .stats li.violet {
-        --st-rgb: 167, 139, 250;
-        --st-hi: #f2edff;
-        --st-lo: #b79eff;
-      }
-
-      .stats li.green {
-        --st-rgb: 52, 211, 153;
-        --st-hi: #dcfff1;
-        --st-lo: #34d399;
-      }
-
-      .stats li.gold {
-        --st-rgb: 242, 193, 78;
-        --st-hi: #fff3cf;
-        --st-lo: #f2c14e;
-      }
-
-      .stats strong {
-        display: block;
-        font-family: 'Unbounded', 'Manrope', sans-serif;
-        font-weight: 700;
-        font-size: clamp(20px, 2.5vw, 24px);
-        letter-spacing: -0.02em;
-        background: linear-gradient(100deg, var(--st-hi), var(--st-lo) 75%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .stats li > span {
-        display: block;
-        margin-top: 5px;
-        color: var(--text-soft);
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.38;
-      }
-
       /* Section headings */
       section {
         margin-top: 64px;
       }
 
       section#decks {
-        margin-top: 44px;
+        margin-top: 32px;
       }
 
       .eyebrow {
@@ -1323,15 +1238,13 @@
 
       <header class="hero">
         <h1>Материалы</h1>
-        <p class="hero-sub">Презентации, финалы олимпиады DANO, итоги среза и мои ML-соревнования для Т-Поколения ИИ и Сборной Москвы.</p>
-        <ul class="stats" id="stats" aria-label="Сводка"></ul>
       </header>
 
       <section id="decks" aria-labelledby="decks-title">
-        <div class="eyebrow">Презентации и страницы</div>
+        <div class="eyebrow">Слайды и страницы</div>
         <div class="sec-head">
-          <h2 id="decks-title">Доклады и слайды</h2>
-          <p class="sec-note">Интерактивные страницы и PDF-файлы</p>
+          <h2 id="decks-title">Презентации</h2>
+          <p class="sec-note">Интерактив, PDF и рейтинг среза</p>
         </div>
         <div class="deck-grid" id="deck-grid"></div>
       </section>
@@ -1857,18 +1770,6 @@
         if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} задачи`;
         return `${n} задач`;
       };
-
-      // Render stats
-      const kaggleCount = COMPETITIONS.filter((c) => c.platform === 'kaggle').length;
-      const smlCount = COMPETITIONS.filter((c) => c.platform === 'sml').length;
-      document.getElementById('stats').innerHTML = [
-        { cls: 'blue', num: String(COMPETITIONS.length), label: `${kaggleCount} Kaggle · ${smlCount} SML` },
-        { cls: 'violet', num: String(TOPICS.length), label: 'тематических блоков ML' },
-        { cls: 'green', num: '2', label: 'интерактивных проекта: слайды и рейтинг' },
-        { cls: 'gold', num: '2', label: 'презентации финалов DANO (PDF)' },
-      ]
-        .map((s) => `<li class="${s.cls}"><strong>${esc(s.num)}</strong><span>${esc(s.label)}</span></li>`)
-        .join('');
 
       // Render presentation cards
       document.getElementById('deck-grid').innerHTML = DECKS.map((d) => {
